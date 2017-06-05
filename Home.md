@@ -1,4 +1,3 @@
-Welcome to the ZLMediaKit wiki!
 # 怎么使用ZLMediaKit
 ## 1、服务器：
 ```
