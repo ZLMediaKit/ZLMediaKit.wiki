@@ -79,8 +79,20 @@ void RtspSession::onManager() {
  	/*}
 }
 ```
+# 怎么测试服务器性能？
+  ZLMediaKit提供了测试性能的示例，代码在tests/test_benchmark.cpp。由于ZLTookKit默认关闭了tcp客户端多线程的支持，如果需要提高测试并发量，需要在编译ZLToolKit时启用ENABLE_ASNC_TCP_CLIENT宏，具体操作如下：
+```
+    #编译ZLToolKit
+    cd ZLToolKit
+    mkdir -p build
+    cd build -DENABLE_ASNC_TCP_CLIENT
+    cmake ..
+    make -j4
+    sudo make install
+```
 
-# github网址太慢了，有其他下载方式吗？
+
+# github下载太慢了，有其他下载方式吗？
 你可以在通过开源中国获取最新的代码，地址为：
 
 [ZLToolKit](http://git.oschina.net/xiahcu/ZLToolKit)
