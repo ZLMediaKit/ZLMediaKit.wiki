@@ -85,7 +85,7 @@ void RtspSession::onManager() {
 
 [ZLToolKit](http://git.oschina.net/xiahcu/ZLToolKit)
 
-[ZLMeidaKit](http://git.oschina.net/xiahcu/ZLMeidaKit)
+[ZLMediaKit](http://git.oschina.net/xiahcu/ZLMediaKit)
 
 
 # 怎么联系作者
