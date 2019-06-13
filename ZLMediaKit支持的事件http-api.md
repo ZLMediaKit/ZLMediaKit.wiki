@@ -34,7 +34,7 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 
 - **admin_params**：
 
-  超级管理员的url参数，如果访问则参数与此一致，那么rtsp/rtmp/hls/http-flv播放或推流将无需鉴权。该选项用于开发者调试用。
+  超级管理员的url参数，如果访问者参数与此一致，那么rtsp/rtmp/hls/http-flv播放或推流将无需鉴权。该选项用于开发者调试用。
 
 - **on_flow_report**：
 
