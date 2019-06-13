@@ -52,7 +52,7 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 
   rtsp/rtmp推流鉴权事件。
 
-- **on_record_mp4 **:
+- **on_record_mp4**:
 
   录制mp4完成后通知事件。
 
@@ -81,12 +81,3 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 - **on_stream_not_found**：
 
   流未找到事件，用户可以在此事件触发时，立即去拉流，这样可以实现按需拉流。
-
-
-
-
-
-
-
-
-
