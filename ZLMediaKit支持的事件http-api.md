@@ -68,7 +68,7 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 
 - **on_shell_login**：
 
-  shell登录鉴权，ZLMediaKit提供鉴定的telnet调试方式
+  shell登录鉴权，ZLMediaKit提供简单的telnet调试方式
 
 - **on_stream_changed**:
 
