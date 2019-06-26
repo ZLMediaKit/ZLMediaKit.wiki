@@ -37,7 +37,7 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 
 - **on_http_access**：
 
-  访问http文件服务器上hls之外的文件时触发，如果access_file_except_hls选项为关闭，那么将不再触发此事件。
+  访问http文件服务器上hls之外的文件时触发。
 
 - **on_play**：
 
