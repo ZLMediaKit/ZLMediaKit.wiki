@@ -1,6 +1,6 @@
-## ZLMediaKit支持的http api
+## MediaServer支持的http api
 
-ZLMediaKit目前支持以下http api接口，这些接口全部支持GET/POST方式，
+MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些接口全部支持GET/POST方式，
 
 ```
       "/index/api/addFFmpegSource",
