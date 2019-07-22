@@ -339,6 +339,8 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
     |    app     |    Y     |                  添加的流的应用名，例如live                  |
     |   stream   |    Y     |                   添加的流的id名，例如test                   |
     |    url     |    Y     |    拉流地址，例如rtmp://live.hkstv.hk.lxdns.com/live/hks2    |
+    | enable_rtsp |    Y     |                          是否转rtsp                           |
+    | enable_rtmp |    Y     |                         是否转rtmp                          |
     | enable_hls |    N     |                          是否转hls                           |
     | enable_mp4 |    N     |                         是否mp4录制                          |
     |  rtp_type  |    N     |        rtsp拉流时，拉流方式，0：tcp，1：udp，2：组播         |
