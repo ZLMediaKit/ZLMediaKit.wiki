@@ -62,4 +62,7 @@ ZLMediaKit的点播一般通过mp4文件来实现，推荐大家使用http mp4�
     - `http://somedomain.com/record/0.mp4.flv`（这里是http-flv点播，不是http点播，服务器需要解复用文件）
     - `ws://somedomain.com/record/0.mp4.flv`
 
+## 5、url参数
+ZLMediaKit会识别url中问号后面的字符串为url参数，其格式跟http一致，其中参数`vhost`是ZLMediaKit内置支持的参数，支持指定vhost。
+url参数主要用于播放、推流鉴权，在触发hook api时，会把这些参数提交给第三方业务服务器
 
