@@ -55,12 +55,13 @@ rtmp类型的流媒体源也支持`http-flv`、`websocket`直播，对应的url�
 ZLMediaKit的点播一般通过mp4文件来实现，推荐大家使用http mp4点播，这样是最简单，服务器也无需解复用mp4文件，当然ZLMediaKit目前也支持rtsp、rtmp、http-flv、websocket-flv的mp4点播，
 对应的url跟直播url类似，不在赘述，这里只介绍区别。
 - ZLMediaKit对点播限制应用名，默认为`record`
-- 假如一个mp4文件放置在http根目录record文件夹(httpRoot/record)下，他的相对路径为:`httpRoot/somedomain.com/0.mp4`,那么点播url则为:
+- 假如一个mp4文件放置在http根目录record文件夹(`httpRoot/record`)下，他的相对路径为:`httpRoot/record/0.mp4`,那么点播url则为:
     - `rtsp://somedomain.com/record/0.mp4`
     - `rtmp://somedomain.com/record/0.mp4`
     - `http://somedomain.com/record/0.mp4`(这里是通用的http文件点播，服务器不用解复用文件)
     - `http://somedomain.com/record/0.mp4.flv`（这里是http-flv点播，不是http点播，服务器需要解复用文件）
     - `ws://somedomain.com/record/0.mp4.flv`
+- 如果开启了虚拟主机，那么点播文件需要放置在 `httpRoot/somedomain.com/record/0.mp4`。
 
 ## 5、url参数
 ZLMediaKit会识别url中问号后面的字符串为url参数，其格式跟http一致，其中参数`vhost`是ZLMediaKit内置支持的参数，支持指定vhost。
