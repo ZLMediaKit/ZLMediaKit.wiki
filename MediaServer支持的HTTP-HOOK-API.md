@@ -19,6 +19,8 @@ on_stream_none_reader=https://127.0.0.1/index/hook/on_stream_none_reader
 on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 ```
 
+大家也可以参考此[issue](https://github.com/zlmediakit/ZLMediaKit/issues/71) 
+
 - **enable** :
 
   是否开启http hook，如果选择关闭，ZLMediaKit将采取默认动作(例如不鉴权等)
