@@ -385,14 +385,14 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 
   |    参数名    | 参数类型 |           参数解释            |
   | :----------: | :------: | :---------------------------: |
-  |    `app`     | `string` |           流应用名            |
+  |    `app`     | `string` |           录制的流应用名            |
   | `file_name`  | `string` |            文件名             |
-  | `file_path`  | `string` |         TCP链接唯一ID         |
+  | `file_path`  | `string` |         文件绝对路径         |
   | `file_size`  |  `int`   |      文件大小，单位字节       |
-  |   `folder`   | `string` |         TCP链接唯一ID         |
+  |   `folder`   | `string` |         文件所在目录路径         |
   | `start_time` | `string` |        开始录制事件戳         |
-  |   `stream`   | `string` |             流ID              |
-  |  `time_len`  |  `int`   |           推流器ip            |
+  |   `stream`   | `string` |             录制的流ID              |
+  |  `time_len`  |  `int`   |           录制时长，单位秒            |
   |    `url`     | `string` | http/rtsp/rtmp点播相对url路径 |
   |   `vhost`    | `string` |          流虚拟主机           |
   
