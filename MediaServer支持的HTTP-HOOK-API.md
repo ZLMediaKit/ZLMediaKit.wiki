@@ -564,7 +564,7 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 
      |  参数名  |     参数类型     |          参数解释           |
   | :------: | :--------------: | :-------------------------: |
-  |  `code`  |      `int`       |   错误代码，0代表允许推流   |
+  |  `code`  |      `int`       |   错误代码，0代表允许播放   |
   | `msg` |     `string`     | 播放鉴权失败时的错误提示 |
   | `encrypted` | `bool` | 用户密码是否已加密 |
   | `passwd` | `string` | 用户密码 |
