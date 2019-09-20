@@ -352,7 +352,7 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 
 - 解释:
 
-  录制mp4完成后通知事件。
+  录制mp4完成后通知事件。对回复不敏感。
 
 - 触发请求：
 
@@ -484,8 +484,7 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 
      |  参数名  |     参数类型     |          参数解释           |
   | :------: | :--------------: | :-------------------------: |
-  |  `code`  |      `int`       |   错误代码，0代表返回成功，请固定返回0   |
-  | `msg` |     `string`     | code != 0时不允许rtsp播放的错误提示 |
+  |  `code`  |      `int`       |   请固定返回0   |
   | `realm` | `string` | 该rtsp流是否需要rtsp专有鉴权，空字符串代码不需要鉴权 |
   
 
