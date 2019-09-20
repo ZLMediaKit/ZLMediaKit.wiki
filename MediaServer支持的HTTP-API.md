@@ -1,5 +1,4 @@
-## MediaServer支持的http api
-
+## API预览
 MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些接口全部支持GET/POST方式，
 
 ```
@@ -25,7 +24,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
 ## API详解
 
-- `/index/api/getThreadsLoad`
+### `/index/api/getThreadsLoad`
 
   - 功能：获取各epoll(或select)线程负载以及延时
 
@@ -52,7 +51,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
     
     
 
-- `/index/api/getServerConfig`
+### `/index/api/getServerConfig`
 
   - 功能：获取服务器配置
 
@@ -138,7 +137,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
   
     
   
-- `/index/api/setServerConfig`
+### `/index/api/setServerConfig`
 
   - 功能：设置服务器配置
   - 范例：[http://127.0.0.1/index/api/setServerConfig?api.apiDebug=0(例如关闭http api调试)](http://127.0.0.1/index/api/setServerConfig?api.apiDebug=0)
@@ -161,7 +160,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
 
 
-- `/index/api/restartServer`
+### `/index/api/restartServer`
 
   - 功能：重启服务器,只有Daemon方式才能重启，否则是直接关闭！
 
@@ -185,7 +184,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
 
 
-- `/index/api/getMediaList`
+### `/index/api/getMediaList`
 
   - 功能：获取流列表，可选筛选参数
 
@@ -225,7 +224,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
     
 
-- `/index/api/close_stream`
+### `/index/api/close_stream`
 
   - 功能：关闭流(目前所有类型的流都支持关闭)
 
@@ -251,7 +250,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
     }
     ```
   
-- `/index/api/getAllSession`
+### `/index/api/getAllSession`
 
   - 功能：获取所有TcpSession列表(获取所有tcp客户端相关信息)
 
@@ -301,7 +300,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
     
 
-- `/index/api/kick_session`
+### `/index/api/kick_session`
 
   - 功能：断开tcp连接，比如说可以断开rtsp、rtmp播放器等
 
@@ -325,7 +324,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
 
 
-- `/index/api/addStreamProxy`
+### `/index/api/addStreamProxy`
 
   - 功能：动态添加rtsp/rtmp拉流代理(只支持H264/H265/aac负载)
   - 范例：[http://127.0.0.1/index/api/addStreamProxy?vhost=`__defaultVhost__`&app=proxy&stream=0&enable_rtsp=1&enable_rtmp=1&url=rtmp://live.hkstv.hk.lxdns.com/live/hks2](http://127.0.0.1/index/api/addStreamProxy?vhost=__defaultVhost__&app=proxy&stream=0&enable_rtsp=1&enable_rtmp=1&url=rtmp://live.hkstv.hk.lxdns.com/live/hks2)
@@ -358,7 +357,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
 
 
-- `/index/api/delStreamProxy`
+### `/index/api/delStreamProxy`
 
   - 功能：关闭拉流代理
   - 范例：[http://127.0.0.1/index/api/delStreamProxy?key=`__defaultVhost__`/proxy/0](http://127.0.0.1/index/api/delStreamProxy?key=__defaultVhost__/proxy/0)
@@ -384,7 +383,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
 
 
-- `/index/api/addFFmpegSource`(目前windows下无效)
+### `/index/api/addFFmpegSource`(目前windows下无效)
 
   - 功能：通过fork FFmpeg进程的方式拉流代理，支持任意协议
   - 范例：[http://127.0.0.1/index/api/addFFmpegSource?src_url=http://live.hkstv.hk.lxdns.com/live/hks2/playlist.m3u8&dst_url=rtmp://127.0.0.1/live/hks2&timeout_ms=10000](http://127.0.0.1/index/api/addFFmpegSource?src_url=http://live.hkstv.hk.lxdns.com/live/hks2/playlist.m3u8&dst_url=rtmp://127.0.0.1/live/hks2&timeout_ms=10000)
@@ -410,7 +409,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
 
 
-- `/index/api/delFFmepgSource`(目前windows下无效)
+### `/index/api/delFFmepgSource`(目前windows下无效)
 
   - 功能：关闭ffmpeg拉流代理
   - 范例：[http://127.0.0.1/index/api/delFFmepgSource?key=5f748d2ef9712e4b2f6f970c1d44d93a](http://127.0.0.1/index/api/delFFmepgSource?key=5f748d2ef9712e4b2f6f970c1d44d93a)
