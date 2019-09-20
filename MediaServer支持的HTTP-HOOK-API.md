@@ -35,19 +35,19 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 
 - 解释:
 
-  事件触发http客户端超时时间。
+  事件触发http post超时时间。
 
 ### 3、admin_params：
 
 - 解释:
 
-   超级管理员的url参数，如果访问者参数与此一致，那么rtsp/rtmp/hls/http-flv播放或推流将无需鉴权。该选项用于开发者调试用。
+   超级管理员的url参数，如果访问者url参数与此一致，那么rtsp/rtmp/hls/http-flv/ws-flv播放或推流将无需鉴权。该选项用于开发者调试用。
 
 ### 4、on_flow_report：
 
 - 解释:
 
-  流量统计事件，播放器或推流器断开时并且耗用流量超过特定阈值时会触发此事件，阈值通过配置文件general.flowThreshold配置。
+  流量统计事件，播放器或推流器断开时并且耗用流量超过特定阈值时会触发此事件，阈值通过配置文件general.flowThreshold配置。对回复不敏感。
 
 - 触发请求：
 
@@ -341,8 +341,8 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
   |  `code`  |      `int`       |   错误代码，0代表允许推流   |
   | `msg` |     `string`     | 不允许推流时的错误提示 |
   | `enableHls` | `bool` | 是否转换成hls协议 |
-  | `enableMP4` | `bool` | 是否运行mp4录制 |
-  | `enableRtxp` | `bool` | 是否运行转rtsp或rtmp |
+  | `enableMP4` | `bool` | 是否允许mp4录制 |
+  | `enableRtxp` | `bool` | 是否允许转rtsp或rtmp |
   | `msg` | `string` | 不允许推流时的错误提示 |
   
   
