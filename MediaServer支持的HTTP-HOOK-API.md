@@ -1,5 +1,5 @@
 ## HOOK预览
-MediaServer可以把内部的一些事件通过调用第三方http服务器api的方式通知出去，以下是相关的默认配置：
+MediaServer可以把内部的一些事件通过http post 第三方http服务器的方式通知出去，以下是相关的默认配置：
 
 ```ini
 [hook]
