@@ -1,3 +1,4 @@
+## HOOK预览
 MediaServer可以把内部的一些事件通过调用第三方http服务器api的方式通知出去，以下是相关的默认配置：
 
 ```ini
@@ -19,62 +20,806 @@ on_stream_none_reader=https://127.0.0.1/index/hook/on_stream_none_reader
 on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 ```
 
+如果是鉴权事件，且访问IP是`127.0.0.1`或者鉴权url参数与`admin_params`一致，那么会直接鉴权成功(不会触发鉴权web hook)。
+
 大家也可以参考此[issue](https://github.com/zlmediakit/ZLMediaKit/issues/71) 
 
-- **enable** :
+## 详解
+### 1、enable :
+
+- 解释:
 
   是否开启http hook，如果选择关闭，ZLMediaKit将采取默认动作(例如不鉴权等)
 
-- **timeoutSec**：
+### 2、timeoutSec：
+
+- 解释:
 
   事件触发http客户端超时时间。
 
-- **admin_params**：
+### 3、admin_params：
 
-  超级管理员的url参数，如果访问者参数与此一致，那么rtsp/rtmp/hls/http-flv播放或推流将无需鉴权。该选项用于开发者调试用。
+- 解释:
 
-- **on_flow_report**：
+   超级管理员的url参数，如果访问者参数与此一致，那么rtsp/rtmp/hls/http-flv播放或推流将无需鉴权。该选项用于开发者调试用。
+
+### 4、on_flow_report：
+
+- 解释:
 
   流量统计事件，播放器或推流器断开时并且耗用流量超过特定阈值时会触发此事件，阈值通过配置文件general.flowThreshold配置。
 
-- **on_http_access**：
+- 触发请求：
 
-  访问http文件服务器上hls之外的文件时触发。
+  ```http
+  POST /index/hook/on_flow_report HTTP/1.1
+  Accept: */*
+  Accept-Language: zh-CN,zh;q=0.8
+  Connection: keep-alive
+  Content-Length: 298
+  Content-Type: application/json
+  Host: 127.0.0.1
+  Tools: ZLMediaKit
+  User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36
+  
+  {
+     "app" : "live",
+     "duration" : 6,
+     "id" : "140526827536960",
+     "ip" : "10.0.17.132",
+     "params" : "token=1677193e-1244-49f2-8868-13b3fcc31b17",
+     "player" : false,
+     "port" : 64894,
+     "schema" : "rtmp",
+     "stream" : "obs",
+     "totalBytes" : 1508161,
+     "vhost" : "__defaultVhost__"
+  }
+  ```
+- 请求参数详解：
 
-- **on_play**：
+  |    参数名    |     参数类型     |                 参数解释                 |
+  | :----------: | :--------------: | :--------------------------------------: |
+  |    `app`     |     `string`     |                 流应用名                 |
+  |  `duration`  |      `int`       |         tcp链接维持时间，单位秒          |
+  |     `id`     |     `string`     |              TCP链接唯一ID               |
+  |     `ip`     |     `string`     |             播放器或推流器ip             |
+  |   `params`   |     `string`     |            推流或播放url参数             |
+  |   `player`   |      `bool`      |       true为播放器，false为推流器        |
+  |    `port`    | `unsigned short` |           播放器或推流器端口号           |
+  |   `schema`   |     `string`     | 播放或推流的协议，可能是rtsp、rtmp、http |
+  |   `stream`   |     `string`     |                   流ID                   |
+  | `totalBytes` |      `int`       |       耗费上下行流量总和，单位字节       |
+  |   `vhost`    |     `string`     | 流虚拟主机 |
 
-  播放器鉴权事件，rtsp/rtmp/http-flv/hls的播放都将触发此鉴权事件。
+  
 
-- **on_publish**：
+- 默认回复：
 
-  rtsp/rtmp推流鉴权事件。
+  ```http
+  HTTP/1.1 200 OK
+  Connection: keep-alive
+  Content-Length: 40
+  Content-Type: application/json; charset=utf-8
+  Date: Fri, Sep 20 2019 07:09:32 GMT
+  Keep-Alive: timeout=10, max=100
+  Server: ZLMediaKit-4.0
+  
+  {
+     "code" : 0,
+     "msg" : "success"
+  }
+  
+  ```
 
-- **on_record_mp4**:
+
+
+### 5、on_http_access：
+
+- 解释:
+
+   访问http文件服务器上hls之外的文件时触发。
+
+- 触发请求：
+
+  ```http
+  POST /index/hook/on_http_access HTTP/1.1
+  Accept: */*
+  Accept-Language: zh-CN,zh;q=0.8
+  Connection: keep-alive
+  Content-Length: 583
+  Content-Type: application/json
+  Host: 127.0.0.1
+  Tools: ZLMediaKit
+  User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36
+  
+  {
+     "header.Accept" : "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+     "header.Accept-Encoding" : "gzip, deflate",
+     "header.Accept-Language" : "en-US,en;q=0.5",
+     "header.Cache-Control" : "max-age=0",
+     "header.Connection" : "keep-alive",
+     "header.Host" : "10.0.17.132",
+     "header.Upgrade-Insecure-Requests" : "1",
+     "header.User-Agent" : "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:62.0) Gecko/20100101 Firefox/62.0",
+     "id" : "140259799100960",
+     "ip" : "10.0.17.132",
+     "is_dir" : true,
+     "params" : "",
+     "path" : "/live/",
+     "port" : 65073
+  }
+  
+  ```
+
+- 请求参数详解：
+
+  |   参数名   |     参数类型     |          参数解释           |
+  | :--------: | :--------------: | :-------------------------: |
+  | `header.*` |     `string`     |    http客户端请求header     |
+  |    `id`    |     `string`     |        TCP链接唯一ID        |
+  |    `ip`    |     `string`     |        http客户端ip         |
+  |  `is_dir`  |      `bool`      | http 访问路径是文件还是目录 |
+  |  `params`  |     `string`     |        http url参数         |
+  |   `path`   |     `string`     | 请求访问的文件或目录 |
+  |   `port`   | `unsigned short` |      http客户端端口号       |
+  
+- 默认回复:
+
+  ```http
+  HTTP/1.1 200 OK
+  Connection: keep-alive
+  Content-Length: 68
+  Content-Type: application/json; charset=utf-8
+  Date: Fri, Sep 20 2019 07:27:01 GMT
+  Keep-Alive: timeout=10, max=100
+  Server: ZLMediaKit-4.0
+  
+  {
+     "code" : 0,
+     "err" : "",
+     "path" : "",
+     "second" : 600
+  }
+  
+  ```
+
+- 回复参数详解：
+
+     |  参数名  |     参数类型     |          参数解释           |
+  | :------: | :--------------: | :-------------------------: |
+  |  `code`  |      `int`       |   错误代码，0代表允许访问   |
+  |  `err`   |     `string`     | 不允许访问的错误提示 |
+  |   `path`   |     `string`     |        允许访问的根目录或文件，为空时等于请求时的path        |
+  | `second` |      `int`      | 本次授权结果的有效期，单位秒 |
+  
+
+
+
+### 6、on_play：
+
+- 解释:
+
+  播放器鉴权事件，rtsp/rtmp/http-flv/ws-flv/hls的播放都将触发此鉴权事件。
+  
+- 触发请求：
+
+  ```http
+  POST /index/hook/on_play HTTP/1.1
+  Accept: */*
+  Accept-Language: zh-CN,zh;q=0.8
+  Connection: keep-alive
+  Content-Length: 189
+  Content-Type: application/json
+  Host: 127.0.0.1
+  Tools: ZLMediaKit
+  User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36
+  
+  {
+     "app" : "live",
+     "id" : "140574554588960",
+     "ip" : "10.0.17.132",
+     "params" : "",
+     "port" : 65217,
+     "schema" : "rtmp",
+     "stream" : "obs",
+     "vhost" : "__defaultVhost__"
+  }
+  
+  ```
+  
+- 请求参数详解：
+
+  |  参数名  |     参数类型     |              参数解释              |
+  | :------: | :--------------: | :--------------------------------: |
+  |  `app`   |     `string`     |              流应用名              |
+  |   `id`   |     `string`     |           TCP链接唯一ID            |
+  |   `ip`   |     `string`     |              播放器ip              |
+  | `params` |     `string`     |            播放url参数             |
+  |  `port`  | `unsigned short` |            播放器端口号            |
+  | `schema` |     `string`     | 播放的协议，可能是rtsp、rtmp、http |
+  | `stream` |     `string`     |                流ID                |
+  | `vhost`  |     `string`     |             流虚拟主机             |
+  
+- 默认回复:
+
+  ```http
+  HTTP/1.1 200 OK
+  Connection: keep-alive
+  Content-Length: 40
+  Content-Type: application/json; charset=utf-8
+  Date: Fri, Sep 20 2019 07:41:21 GMT
+  Keep-Alive: timeout=10, max=100
+  Server: ZLMediaKit-4.0
+  
+  {
+     "code" : 0,
+     "msg" : "success"
+  }
+  
+  ```
+  
+- 回复参数详解：
+
+     |  参数名  |     参数类型     |          参数解释           |
+  | :------: | :--------------: | :-------------------------: |
+  |  `code`  |      `int`       |   错误代码，0代表允许播放   |
+  | `msg` |     `string`     | 不允许播放时的错误提示 |
+  
+
+
+
+### 7、on_publish：
+
+- 解释:
+
+   rtsp/rtmp推流鉴权事件。
+- 触发请求：
+
+  ```http
+  POST /index/hook/on_publish HTTP/1.1
+  Accept: */*
+  Accept-Language: zh-CN,zh;q=0.8
+  Connection: keep-alive
+  Content-Length: 231
+  Content-Type: application/json
+  Host: 127.0.0.1
+  Tools: ZLMediaKit
+  User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36
+  
+  {
+     "app" : "live",
+     "id" : "140186529001776",
+     "ip" : "10.0.17.132",
+     "params" : "token=1677193e-1244-49f2-8868-13b3fcc31b17",
+     "port" : 65284,
+     "schema" : "rtmp",
+     "stream" : "obs",
+     "vhost" : "__defaultVhost__"
+  }
+  
+  ```
+  
+- 请求参数详解：
+
+  |  参数名  |     参数类型     |           参数解释           |
+  | :------: | :--------------: | :--------------------------: |
+  |  `app`   |     `string`     |           流应用名           |
+  |   `id`   |     `string`     |        TCP链接唯一ID         |
+  |   `ip`   |     `string`     |           推流器ip           |
+  | `params` |     `string`     |         推流url参数          |
+  |  `port`  | `unsigned short` |         推流器端口号         |
+  | `schema` |     `string`     | 推流的协议，可能是rtsp、rtmp |
+  | `stream` |     `string`     |             流ID             |
+  | `vhost`  |     `string`     |          流虚拟主机          |
+  
+- 默认回复:
+
+  ```http
+  HTTP/1.1 200 OK
+  Connection: keep-alive
+  Content-Length: 89
+  Content-Type: application/json; charset=utf-8
+  Date: Fri, Sep 20 2019 07:46:43 GMT
+  Keep-Alive: timeout=10, max=100
+  Server: ZLMediaKit-4.0
+  
+  {
+     "code" : 0,
+     "enableHls" : true,
+     "enableMP4" : false,
+     "enableRtxp" : true,
+     "msg" : "success"
+  }
+  
+  ```
+  
+- 回复参数详解：
+
+     |  参数名  |     参数类型     |          参数解释           |
+  | :------: | :--------------: | :-------------------------: |
+  |  `code`  |      `int`       |   错误代码，0代表允许推流   |
+  | `msg` |     `string`     | 不允许推流时的错误提示 |
+  | `enableHls` | `bool` | 是否转换成hls协议 |
+  | `enableMP4` | `bool` | 是否运行mp4录制 |
+  | `enableRtxp` | `bool` | 是否运行转rtsp或rtmp |
+  | `msg` | `string` | 不允许推流时的错误提示 |
+  
+  
+  
+
+### 8、on_record_mp4:
+
+- 解释:
 
   录制mp4完成后通知事件。
 
-- **on_rtsp_auth**：
+- 触发请求：
 
-  rtsp专用的鉴权事件，先触发on_rtsp_realm事件然后才会触发on_rtsp_auth事件。
+  ```http
+  POST /index/hook/on_record_mp4 HTTP/1.1
+  Accept: */*
+  Accept-Language: zh-CN,zh;q=0.8
+  Connection: keep-alive
+  Content-Length: 473
+  Content-Type: application/json
+  Host: 127.0.0.1
+  Tools: ZLMediaKit
+  User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36
+  
+  {
+     "app" : "live",
+     "file_name" : "15-53-02.mp4",
+     "file_path" : "/root/zlmediakit/httpRoot/__defaultVhost__/record/live/obs/2019-09-20/15-53-02.mp4",
+     "file_size" : 1913597,
+     "folder" : "/root/zlmediakit/httpRoot/__defaultVhost__/record/live/obs/",
+     "start_time" : 1568965982,
+     "stream" : "obs",
+     "time_len" : 11,
+     "url" : "record/live/obs/2019-09-20/15-53-02.mp4",
+     "vhost" : "__defaultVhost__"
+  }
+  ```
+  
+- 请求参数详解：
 
-- **on_rtsp_realm**：
+  |    参数名    | 参数类型 |           参数解释            |
+  | :----------: | :------: | :---------------------------: |
+  |    `app`     | `string` |           流应用名            |
+  | `file_name`  | `string` |            文件名             |
+  | `file_path`  | `string` |         TCP链接唯一ID         |
+  | `file_size`  |  `int`   |      文件大小，单位字节       |
+  |   `folder`   | `string` |         TCP链接唯一ID         |
+  | `start_time` | `string` |        开始录制事件戳         |
+  |   `stream`   | `string` |             流ID              |
+  |  `time_len`  |  `int`   |           推流器ip            |
+  |    `url`     | `string` | http/rtsp/rtmp点播相对url路径 |
+  |   `vhost`    | `string` |          流虚拟主机           |
+  
+- 默认回复:
+
+  ```http
+  HTTP/1.1 200 OK
+  Connection: keep-alive
+  Content-Length: 40
+  Content-Type: application/json; charset=utf-8
+  Date: Fri, Sep 20 2019 07:53:13 GMT
+  Keep-Alive: timeout=10, max=100
+  Server: ZLMediaKit-4.0
+  
+  {
+     "code" : 0,
+     "msg" : "success"
+  }
+  ```
+  
+
+
+
+### 9、on_rtsp_realm：
+
+- 解释:
 
   该rtsp流是否开启rtsp专用方式的鉴权事件，开启后才会触发on_rtsp_auth事件。
 
   需要指出的是rtsp也支持url参数鉴权，它支持两种方式鉴权。
 
-- **on_shell_login**：
+- 触发请求：
 
-  shell登录鉴权，ZLMediaKit提供简单的telnet调试方式
+  ```http
+  POST /index/hook/on_rtsp_realm HTTP/1.1
+  Accept: */*
+  Accept-Language: zh-CN,zh;q=0.8
+  Connection: keep-alive
+  Content-Length: 189
+  Content-Type: application/json
+  Host: 127.0.0.1
+  Tools: ZLMediaKit
+  User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36
+  
+  {
+     "app" : "live",
+     "id" : "140553560034336",
+     "ip" : "10.0.17.132",
+     "params" : "",
+     "port" : 65473,
+     "schema" : "rtsp",
+     "stream" : "obs",
+     "vhost" : "__defaultVhost__"
+  }
+  ```
+  
+- 请求参数详解：
 
-- **on_stream_changed**:
+  |  参数名  |     参数类型     |     参数解释     |
+  | :------: | :--------------: | :--------------: |
+  |  `app`   |     `string`     |     流应用名     |
+  |   `id`   |     `string`     |  TCP链接唯一ID   |
+  |   `ip`   |     `string`     |   rtsp播放器ip   |
+  | `params` |     `string`     | 播放rtsp url参数 |
+  |  `port`  | `unsigned short` | rtsp播放器端口号 |
+  | `schema` |     `string`     |   rtsp或rtsps    |
+  | `stream` |     `string`     |       流ID       |
+  | `vhost`  |     `string`     |    流虚拟主机    |
+  
+- 默认回复:
 
-  rtsp/rtmp流注册或注销时触发此事件。
+  ```http
+  HTTP/1.1 200 OK
+  Connection: keep-alive
+  Content-Length: 51
+  Content-Type: application/json; charset=utf-8
+  Date: Fri, Sep 20 2019 08:05:49 GMT
+  Keep-Alive: timeout=10, max=100
+  Server: ZLMediaKit-4.0
+  
+  {
+     "code" : 0,
+     "realm" : "zlmediakit_reaml"
+  }
+  
+  ```
+  
+- 回复参数详解：
 
-- **on_stream_none_reader**：
+     |  参数名  |     参数类型     |          参数解释           |
+  | :------: | :--------------: | :-------------------------: |
+  |  `code`  |      `int`       |   错误代码，0代表返回成功，请固定返回0   |
+  | `msg` |     `string`     | code != 0时不允许rtsp播放的错误提示 |
+  | `realm` | `string` | 该rtsp流是否需要rtsp专有鉴权，空字符串代码不需要鉴权 |
+  
 
-  流无人观看时事件，用户可以通过此事件选择是否关闭无人看的流。
 
-- **on_stream_not_found**：
 
-  流未找到事件，用户可以在此事件触发时，立即去拉流，这样可以实现按需拉流。
+### 10、on_rtsp_auth：
+
+- 解释:
+
+  rtsp专用的鉴权事件，先触发on_rtsp_realm事件然后才会触发on_rtsp_auth事件。
+
+- 触发请求：
+
+  ```http
+  POST /index/hook/on_rtsp_auth HTTP/1.1
+  Accept: */*
+  Accept-Language: zh-CN,zh;q=0.8
+  Connection: keep-alive
+  Content-Length: 274
+  Content-Type: application/json
+  Host: 127.0.0.1
+  Tools: ZLMediaKit
+  User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36
+  
+  {
+     "app" : "live",
+     "id" : "140553560034336",
+     "ip" : "10.0.17.132",
+     "must_no_encrypt" : false,
+     "params" : "",
+     "port" : 65473,
+     "realm" : "zlmediakit_reaml",
+     "schema" : "rtsp",
+     "stream" : "obs",
+     "user_name" : "test",
+     "vhost" : "__defaultVhost__"
+  }
+  
+  ```
+  
+- 请求参数详解：
+
+  |  参数名  |     参数类型     |           参数解释           |
+  | :------: | :--------------: | :--------------------------: |
+  |  `app`   |     `string`     |           流应用名           |
+  |   `id`   |     `string`     |        TCP链接唯一ID         |
+  |   `ip`   |     `string`     |         rtsp播放器ip         |
+  |   `must_no_encrypt`   |     `bool`     |         请求的密码是否必须为明文(base64鉴权需要明文密码)         |
+  | `params` |     `string`     |         rtsp url参数         |
+  |  `port`  | `unsigned short` |       rtsp播放器端口号       |
+  | `realm`  |     `string`     |    rtsp播放鉴权加密realm     |
+  | `schema` |     `string`     | rtsp或rtsps |
+  | `stream` |     `string`     |             流ID             |
+  | `user_name` |     `string`     |             播放用户名             |
+  | `vhost`  |     `string`     |          流虚拟主机          |
+  
+- 默认回复:
+
+  ```http
+  HTTP/1.1 200 OK
+  Connection: keep-alive
+  Content-Length: 61
+  Content-Type: application/json; charset=utf-8
+  Date: Fri, Sep 20 2019 08:05:49 GMT
+  Keep-Alive: timeout=10, max=100
+  Server: ZLMediaKit-4.0
+  
+  {
+     "code" : 0,
+     "encrypted" : false,
+     "passwd" : "test"
+  }
+  
+  ```
+  
+- 回复参数详解：
+
+     |  参数名  |     参数类型     |          参数解释           |
+  | :------: | :--------------: | :-------------------------: |
+  |  `code`  |      `int`       |   错误代码，0代表允许推流   |
+  | `msg` |     `string`     | 播放鉴权失败时的错误提示 |
+  | `encrypted` | `bool` | 用户密码是否已加密 |
+  | `passwd` | `string` | 用户密码 |
+  
+  
+
+### 11、on_shell_login：
+
+- 解释:
+
+    shell登录鉴权，ZLMediaKit提供简单的telnet调试方式
+    
+    使用`telnet 127.0.0.1 9000`能进入MediaServer进程的shell界面。
+
+- 触发请求：
+
+  ```http
+  POST /index/hook/on_shell_login HTTP/1.1
+  Accept: */*
+  Accept-Language: zh-CN,zh;q=0.8
+  Connection: keep-alive
+  Content-Length: 124
+  Content-Type: application/json
+  Host: 127.0.0.1
+  Tools: ZLMediaKit
+  User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36
+  
+  {
+     "id" : "140227419332496",
+     "ip" : "10.0.17.132",
+     "passwd" : "111111",
+     "port" : 49242,
+     "user_name" : "xzl"
+  }
+  ```
+  
+- 请求参数详解：
+
+  |  参数名  |     参数类型     |           参数解释           |
+  | :------: | :--------------: | :--------------------------: |
+  |   `id`   |     `string`     |        TCP链接唯一ID         |
+  |   `ip`   |     `string`     |         telnet 终端ip         |
+  |   `passwd`   |     `bool`     |         telnet 终端登录用户密码         |
+  |  `port`  | `unsigned short` |       telnet 终端端口号       |
+  | `user_name` |     `string`     |             telnet 终端登录用户名             |
+  
+- 默认回复:
+
+  ```http
+  HTTP/1.1 200 OK
+  Connection: keep-alive
+  Content-Length: 40
+  Content-Type: application/json; charset=utf-8
+  Date: Fri, Sep 20 2019 08:23:00 GMT
+  Keep-Alive: timeout=10, max=100
+  Server: ZLMediaKit-4.0
+  
+  {
+     "code" : 0,
+     "msg" : "success"
+  }
+  ```
+  
+- 回复参数详解：
+
+     |  参数名  |     参数类型     |          参数解释           |
+  | :------: | :--------------: | :-------------------------: |
+  |  `code`  |      `int`       |   错误代码，0代表允许登录telnet   |
+  | `msg` |     `string`     | 不允许登录telnet时的错误提示 |
+  
+
+
+
+### 12、on_stream_changed:
+
+- 解释:
+
+   rtsp/rtmp流注册或注销时触发此事件，对回复不敏感。
+
+- 触发请求：
+
+  ```http
+  POST /index/hook/on_stream_changed HTTP/1.1
+  Accept: */*
+  Accept-Language: zh-CN,zh;q=0.8
+  Connection: keep-alive
+  Content-Length: 118
+  Content-Type: application/json
+  Host: 127.0.0.1
+  Tools: ZLMediaKit
+  User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36
+  
+  {
+     "app" : "live",
+     "regist" : true,
+     "schema" : "rtsp",
+     "stream" : "obs",
+     "vhost" : "__defaultVhost__"
+  }
+  ```
+  
+- 请求参数详解：
+
+  |  参数名  | 参数类型 |   参数解释   |
+  | :------: | :------: | :----------: |
+  |  `app`   | `string` |   流应用名   |
+  | `regist` |  `bool`  | 流注册或注销 |
+  | `schema` | `string` |  rtsp或rtmp  |
+  | `stream` | `string` |     流ID     |
+  | `vhost`  | `string` |  流虚拟主机  |
+  
+- 默认回复:
+
+  ```http
+  HTTP/1.1 200 OK
+  Connection: keep-alive
+  Content-Length: 40
+  Content-Type: application/json; charset=utf-8
+  Date: Fri, Sep 20 2019 08:27:35 GMT
+  Keep-Alive: timeout=10, max=100
+  Server: ZLMediaKit-4.0
+  
+  {
+     "code" : 0,
+     "msg" : "success"
+  }
+  ```
+  
+  
+  
+
+### 13、on_stream_none_reader：
+
+- 解释:
+
+   流无人观看时事件，用户可以通过此事件选择是否关闭无人看的流。
+
+- 触发请求：
+
+  ```http
+  POST /index/hook/on_stream_none_reader HTTP/1.1
+  Accept: */*
+  Accept-Language: zh-CN,zh;q=0.8
+  Connection: keep-alive
+  Content-Length: 98
+  Content-Type: application/json
+  Host: 127.0.0.1
+  Tools: ZLMediaKit
+  User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36
+  
+  {
+     "app" : "live",
+     "schema" : "rtmp",
+     "stream" : "obs",
+     "vhost" : "__defaultVhost__"
+  }
+  ```
+  
+- 请求参数详解：
+
+|  参数名  | 参数类型 |   参数解释   |
+| :------: | :------: | :----------: |
+|  `app`   | `string` |   流应用名   |
+| `schema` | `string` |  rtsp或rtmp  |
+| `stream` | `string` |     流ID     |
+| `vhost`  | `string` |  流虚拟主机  |
+
+- 默认回复:
+
+  ```http
+  HTTP/1.1 200 OK
+  Connection: keep-alive
+  Content-Length: 37
+  Content-Type: application/json; charset=utf-8
+  Date: Fri, Sep 20 2019 08:51:23 GMT
+  Keep-Alive: timeout=10, max=100
+  Server: ZLMediaKit-4.0
+  
+  {
+     "close" : true,
+     "code" : 0
+  }
+  ```
+  
+- 回复参数详解：
+
+     |  参数名  |     参数类型     |          参数解释           |
+  | :------: | :--------------: | :-------------------------: |
+  |  `code`  |      `int`       |   请固定返回0   |
+  | `close` |     `bool`     | 是否关闭推流或拉流 |
+  
+
+
+
+### 14、on_stream_not_found：
+
+- 解释:
+
+    流未找到事件，用户可以在此事件触发时，立即去拉流，这样可以实现按需拉流。对回复不敏感。
+
+- 触发请求：
+
+  ```http
+  POST /index/hook/on_stream_not_found HTTP/1.1
+  Accept: */*
+  Accept-Language: zh-CN,zh;q=0.8
+  Connection: keep-alive
+  Content-Length: 189
+  Content-Type: application/json
+  Host: 127.0.0.1
+  Tools: ZLMediaKit
+  User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36
+  
+  {
+     "app" : "live",
+     "id" : "140183261486112",
+     "ip" : "10.0.17.132",
+     "params" : "",
+     "port" : 49614,
+     "schema" : "rtsp",
+     "stream" : "obs",
+     "vhost" : "__defaultVhost__"
+  }
+  ```
+  
+- 请求参数详解：
+
+  |  参数名  |     参数类型     |           参数解释           |
+  | :------: | :--------------: | :--------------------------: |
+  |  `app`   |     `string`     |           流应用名           |
+  |   `id`   |     `string`     |        TCP链接唯一ID         |
+  |   `ip`   |     `string`     |           播放器ip           |
+  | `params` |     `string`     |         播放url参数          |
+  |  `port`  | `unsigned short` |         播放器端口号         |
+  | `schema` |     `string`     | 播放的协议，可能是rtsp、rtmp |
+  | `stream` |     `string`     |             流ID             |
+  | `vhost`  |     `string`     |          流虚拟主机          |
+
+- 默认回复:
+
+  ```http
+  HTTP/1.1 200 OK
+  Connection: keep-alive
+  Content-Length: 51
+  Content-Type: application/json; charset=utf-8
+  Date: Fri, Sep 20 2019 08:55:49 GMT
+  Keep-Alive: timeout=10, max=100
+  Server: ZLMediaKit-4.0
+  
+  {
+     "code" : 0,
+     "msg" : "success
+  }
+  ```
+  
+  
+  
