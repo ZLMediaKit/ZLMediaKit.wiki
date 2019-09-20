@@ -47,7 +47,7 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 
 - 解释:
 
-  流量统计事件，播放器或推流器断开时并且耗用流量超过特定阈值时会触发此事件，阈值通过配置文件general.flowThreshold配置。对回复不敏感。
+  流量统计事件，播放器或推流器断开时并且耗用流量超过特定阈值时会触发此事件，阈值通过配置文件general.flowThreshold配置；对回复不敏感。
 
 - 触发请求：
 
@@ -352,7 +352,7 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 
 - 解释:
 
-  录制mp4完成后通知事件。对回复不敏感。
+  录制mp4完成后通知事件；对回复不敏感。
 
 - 触发请求：
 
@@ -642,7 +642,7 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 
 - 解释:
 
-   rtsp/rtmp流注册或注销时触发此事件，对回复不敏感。
+   rtsp/rtmp流注册或注销时触发此事件；对回复不敏感。
 
 - 触发请求：
 
@@ -763,7 +763,7 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 
 - 解释:
 
-    流未找到事件，用户可以在此事件触发时，立即去拉流，这样可以实现按需拉流。对回复不敏感。
+    流未找到事件，用户可以在此事件触发时，立即去拉流，这样可以实现按需拉流；对回复不敏感。
 
 - 触发请求：
 
