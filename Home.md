@@ -8,6 +8,8 @@
  - [播放URL规则](https://github.com/zlmediakit/ZLMediaKit/wiki/%E6%92%AD%E6%94%BEurl%E8%A7%84%E5%88%99)
  - [按需拉流](https://github.com/xiongziliang/ZLMediaKit/wiki/ZLMediaKit%E5%AE%9E%E7%8E%B0%E6%8C%89%E9%9C%80%E6%8B%89%E6%B5%81)
  - [按需推流](https://github.com/xiongziliang/ZLMediaKit/wiki/%E4%BD%BF%E7%94%A8ZLMediaKit%E5%AE%9E%E7%8E%B0%E6%8C%89%E9%9C%80%E6%8E%A8%E6%B5%81)
+ - [播放鉴权](https://github.com/xiongziliang/ZLMediaKit/wiki/ZLMediaKit%E5%AE%9E%E7%8E%B0%E6%92%AD%E6%94%BE%E9%89%B4%E6%9D%83)
+ - [推流鉴权](https://github.com/xiongziliang/ZLMediaKit/wiki/ZLMediaKit%E5%AE%9E%E7%8E%B0%E6%8E%A8%E6%B5%81%E9%89%B4%E6%9D%83)
 ### 相关文档
  - [高并发实现原理](https://github.com/zlmediakit/ZLMediaKit/wiki/ZLMediaKit%E9%AB%98%E5%B9%B6%E5%8F%91%E5%AE%9E%E7%8E%B0%E5%8E%9F%E7%90%86)
  - [RTSP推流流程](https://github.com/zlmediakit/ZLMediaKit/wiki/RTSP%E6%8E%A8%E6%B5%81%E6%B5%81%E7%A8%8B)
