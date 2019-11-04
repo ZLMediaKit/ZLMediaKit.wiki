@@ -2,8 +2,7 @@
 目前我知道有两种方式，分别是：
 - 通过stat函数：
 ```c++
-struct stat tFileStat;
-    uint64_t getFileLength(const char *file){
+uint64_t getFileLength(const char *file){
     struct stat tFileStat;
     if (0 != stat(file, &tFileStat)) {
         //文件不存在
