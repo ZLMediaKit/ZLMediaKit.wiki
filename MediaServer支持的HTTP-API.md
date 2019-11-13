@@ -6,7 +6,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
       "/index/api/addFFmpegSource",
       "/index/api/addStreamProxy",
       "/index/api/close_stream",
-      "/index/api/delFFmepgSource",
+      "/index/api/delFFmpegSource",
       "/index/api/delStreamProxy",
       "/index/api/getAllSession",
       "/index/api/getApiList",
@@ -442,11 +442,11 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
 
 
-### 13、`/index/api/delFFmepgSource`(目前windows下无效)
+### 13、`/index/api/delFFmpegSource`(目前windows下无效)
 
   - 功能：关闭ffmpeg拉流代理
 
-  - 范例：[http://127.0.0.1/index/api/delFFmepgSource?key=5f748d2ef9712e4b2f6f970c1d44d93a](http://127.0.0.1/index/api/delFFmepgSource?key=5f748d2ef9712e4b2f6f970c1d44d93a)
+  - 范例：[http://127.0.0.1/index/api/delFFmpegSource?key=5f748d2ef9712e4b2f6f970c1d44d93a](http://127.0.0.1/index/api/delFFmpegSource?key=5f748d2ef9712e4b2f6f970c1d44d93a)
 
   - 参数：
 
