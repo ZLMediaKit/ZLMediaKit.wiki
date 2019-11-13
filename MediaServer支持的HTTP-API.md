@@ -17,6 +17,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
       "/index/api/kick_session",
       "/index/api/restartServer",
       "/index/api/setServerConfig",
+      "/index/api/isMediaOnline"
       
 ```
 
@@ -464,5 +465,32 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
        "data" : {
           "flag" : true # 成功与否
        }
+    }
+    ```
+    
+    
+    ### 14、`/index/api/isMediaOnline`
+
+  - 功能：判断直播流是否在线
+
+  - 范例：[http://127.0.0.1/index/api/isMediaOnline?schema=rtsp&vhost=`__defaultVhost__`&app=live&stream=obs](http://127.0.0.1/index/api/isMediaOnline?schema=rtsp&vhost=__defaultVhost__&app=live&stream=obs)
+
+  - 参数：
+
+    |  参数  | 是否必选 |                             释意                             |
+    | :----: | :------: | :----------------------------------------------------------: |
+    | secret |    Y     | api操作密钥(配置文件配置)，如果操作ip是127.0.0.1，则不需要此参数 |
+    | schema |    Y     |                    协议，例如 rtsp或rtmp                     |
+    | vhost  |    Y     |               虚拟主机，例如`__defaultVost__`                |
+    |  app   |    Y     |                      应用名，例如 live                       |
+    | stream |    Y     |                        流id，例如 obs                        |
+
+
+  - 响应：
+
+    ```json
+    {
+       "code" : 0,
+       "online" : true #是否在线
     }
     ```
