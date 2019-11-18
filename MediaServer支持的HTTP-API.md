@@ -6,6 +6,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
       "/index/api/addFFmpegSource",
       "/index/api/addStreamProxy",
       "/index/api/close_stream",
+      "/index/api/close_streams",
       "/index/api/delFFmpegSource",
       "/index/api/delStreamProxy",
       "/index/api/getAllSession",
@@ -280,7 +281,34 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
     }
     ```
 
-### 8、`/index/api/getAllSession`
+### 8、`/index/api/close_streams`
+
+  - 功能：关闭流(目前所有类型的流都支持关闭)
+
+  - 范例：[http://127.0.0.1/index/api/close_streams?schema=rtmp&vhost=`__defaultVhost__`&app=live&stream=0&force=1](http://127.0.0.1/index/api/close_streams?schema=rtmp&vhost=__defaultVhost__&app=live&stream=0&force=1)
+
+  - 参数：
+
+    |  参数  | 是否必选 |                             释意                             |
+    | :----: | :------: | :----------------------------------------------------------: |
+    | secret |    Y     | api操作密钥(配置文件配置)，如果操作ip是127.0.0.1，则不需要此参数 |
+    | schema |    Y     |                    协议，例如 rtsp或rtmp                     |
+    | vhost  |    Y     |               虚拟主机，例如`__defaultVost__`                |
+    |  app   |    Y     |                      应用名，例如 live                       |
+    | stream |    Y     |                       流id，例如 test                        |
+    | force  |    N     |              是否强制关闭(有人在观看是否还关闭)              |
+
+  - 响应：
+
+    ```json
+    {
+       "code" : 0,
+       "count_hit" : 1,  #筛选命中的流个数
+       "count_closed" : 1 #被关闭的流个数，可能小于count_hit
+    }
+    ```
+
+### 9、`/index/api/getAllSession`
 
   - 功能：获取所有TcpSession列表(获取所有tcp客户端相关信息)
 
@@ -330,7 +358,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
     
 
-### 9、`/index/api/kick_session`
+### 10、`/index/api/kick_session`
 
   - 功能：断开tcp连接，比如说可以断开rtsp、rtmp播放器等
 
@@ -354,7 +382,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
 
 
-### 10、`/index/api/addStreamProxy`
+### 11、`/index/api/addStreamProxy`
 
   - 功能：动态添加rtsp/rtmp拉流代理(只支持H264/H265/aac负载)
 
@@ -388,7 +416,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
 
 
-### 11、`/index/api/delStreamProxy`
+### 12、`/index/api/delStreamProxy`
 
   - 功能：关闭拉流代理
 
@@ -415,7 +443,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
 
 
-### 12、`/index/api/addFFmpegSource`(目前windows下无效)
+### 13、`/index/api/addFFmpegSource`(目前windows下无效)
 
   - 功能：通过fork FFmpeg进程的方式拉流代理，支持任意协议
 
@@ -443,7 +471,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
 
 
-### 13、`/index/api/delFFmpegSource`(目前windows下无效)
+### 14、`/index/api/delFFmpegSource`(目前windows下无效)
 
   - 功能：关闭ffmpeg拉流代理
 
@@ -469,7 +497,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
     ```
     
     
-    ### 14、`/index/api/isMediaOnline`
+    ### 15、`/index/api/isMediaOnline`
 
   - 功能：判断直播流是否在线
 
