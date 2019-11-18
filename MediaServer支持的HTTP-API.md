@@ -292,10 +292,10 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
     |  参数  | 是否必选 |                             释意                             |
     | :----: | :------: | :----------------------------------------------------------: |
     | secret |    Y     | api操作密钥(配置文件配置)，如果操作ip是127.0.0.1，则不需要此参数 |
-    | schema |    Y     |                    协议，例如 rtsp或rtmp                     |
-    | vhost  |    Y     |               虚拟主机，例如`__defaultVost__`                |
-    |  app   |    Y     |                      应用名，例如 live                       |
-    | stream |    Y     |                       流id，例如 test                        |
+    | schema |    N     |                    协议，例如 rtsp或rtmp                     |
+    | vhost  |    N     |               虚拟主机，例如`__defaultVost__`                |
+    |  app   |    N     |                      应用名，例如 live                       |
+    | stream |    N     |                       流id，例如 test                        |
     | force  |    N     |              是否强制关闭(有人在观看是否还关闭)              |
 
   - 响应：
