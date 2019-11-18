@@ -276,7 +276,8 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
     ```json
     {
-       "code" : 0,# 0:成功，-1:关闭失败，-2:该流不存在
+       "code" : 0,
+       "result" : 0,# 0:成功，-1:关闭失败，-2:该流不存在
        "msg" : "success"
     }
     ```
