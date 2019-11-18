@@ -16,6 +16,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
       "/index/api/getThreadsLoad",
       "/index/api/getWorkThreadsLoad",
       "/index/api/kick_session",
+      "/index/api/kick_sessions",
       "/index/api/restartServer",
       "/index/api/setServerConfig",
       "/index/api/isMediaOnline"
@@ -380,10 +381,35 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
        "msg" : "success"
     }
     ```
+    
+    
+### 11、`/index/api/kick_sessions`
+
+  - 功能：断开tcp连接，比如说可以断开rtsp、rtmp播放器等
+
+  - 范例：[http://127.0.0.1/index/api/kick_sessions?local_port=554](http://127.0.0.1/index/api/kick_sessions?local_port=554)
+
+  - 参数：
+
+    |    参数    | 是否必选 |                             释意                             |
+    | :--------: | :------: | :----------------------------------------------------------: |
+    |   secret   |    Y     | api操作密钥(配置文件配置)，如果操作ip是127.0.0.1，则不需要此参数 |
+    | local_port |    N     |             筛选本机端口，例如筛选rtsp链接：554              |
+    |  peer_ip   |    N     |                         筛选客户端ip                         |
+
+  - 响应：
+
+    ```json
+    {
+       "code" : 0,
+       "count_hit" : 1,#筛选命中客户端个数
+       "msg" : "success"
+    }
+    ```
 
 
 
-### 11、`/index/api/addStreamProxy`
+### 12、`/index/api/addStreamProxy`
 
   - 功能：动态添加rtsp/rtmp拉流代理(只支持H264/H265/aac负载)
 
@@ -417,7 +443,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
 
 
-### 12、`/index/api/delStreamProxy`
+### 13、`/index/api/delStreamProxy`
 
   - 功能：关闭拉流代理
 
@@ -444,7 +470,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
 
 
-### 13、`/index/api/addFFmpegSource`(目前windows下无效)
+### 14、`/index/api/addFFmpegSource`(目前windows下无效)
 
   - 功能：通过fork FFmpeg进程的方式拉流代理，支持任意协议
 
@@ -472,7 +498,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
 
 
-### 14、`/index/api/delFFmpegSource`(目前windows下无效)
+### 15、`/index/api/delFFmpegSource`(目前windows下无效)
 
   - 功能：关闭ffmpeg拉流代理
 
@@ -498,7 +524,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
     ```
     
     
-    ### 15、`/index/api/isMediaOnline`
+### 16、`/index/api/isMediaOnline`
 
   - 功能：判断直播流是否在线
 
