@@ -188,7 +188,7 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 
      |  参数名  |     参数类型     |          参数解释           |
   | :------: | :--------------: | :-------------------------: |
-  |  `code`  |      `int`       |   错误代码，0代表允许访问   |
+  |  `code`  |      `int`       |   请固定返回0   |
   |  `err`   |     `string`     | 不允许访问的错误提示 |
   |   `path`   |     `string`     |        允许访问的根目录或文件，为空时等于请求时的path        |
   | `second` |      `int`      | 本次授权结果的有效期，单位秒 |
