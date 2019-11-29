@@ -18,6 +18,7 @@ on_shell_login=https://127.0.0.1/index/hook/on_shell_login
 on_stream_changed=https://127.0.0.1/index/hook/on_stream_changed
 on_stream_none_reader=https://127.0.0.1/index/hook/on_stream_none_reader
 on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
+on_server_started=https://127.0.0.1/index/hook/on_server_started
 ```
 
 如果是鉴权事件，且访问IP是`127.0.0.1`或者鉴权url参数与`admin_params`一致，那么会直接鉴权成功(不会触发鉴权web hook)。
@@ -90,7 +91,7 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
   |   `schema`   |     `string`     | 播放或推流的协议，可能是rtsp、rtmp、http |
   |   `stream`   |     `string`     |                   流ID                   |
   | `totalBytes` |      `int`       |       耗费上下行流量总和，单位字节       |
-  |   `vhost`    |     `string`     | 流虚拟主机 |
+  |   `vhost`    |     `string`     |                流虚拟主机                |
 
   
 
@@ -161,7 +162,7 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
   |    `ip`    |     `string`     |        http客户端ip         |
   |  `is_dir`  |      `bool`      | http 访问路径是文件还是目录 |
   |  `params`  |     `string`     |        http url参数         |
-  |   `path`   |     `string`     | 请求访问的文件或目录 |
+  |   `path`   |     `string`     |    请求访问的文件或目录     |
   |   `port`   | `unsigned short` |      http客户端端口号       |
   
 - 默认回复:
@@ -186,12 +187,12 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 
 - 回复参数详解：
 
-     |  参数名  |     参数类型     |          参数解释           |
-  | :------: | :--------------: | :-------------------------: |
-  |  `code`  |      `int`       |   请固定返回0   |
-  |  `err`   |     `string`     | 不允许访问的错误提示，允许访问请置空 |
-  |   `path`   |     `string`     | 该客户端能访问或被禁止的顶端目录，如果为空字符串，则表述为当前目录 |
-  | `second` |      `int`      | 本次授权结果的有效期，单位秒 |
+     |  参数名  | 参数类型 |                           参数解释                           |
+  | :------: | :------: | :----------------------------------------------------------: |
+  |  `code`  |  `int`   |                         请固定返回0                          |
+  |  `err`   | `string` |             不允许访问的错误提示，允许访问请置空             |
+  |  `path`  | `string` | 该客户端能访问或被禁止的顶端目录，如果为空字符串，则表述为当前目录 |
+  | `second` |  `int`   |                 本次授权结果的有效期，单位秒                 |
   
 
 
@@ -261,10 +262,10 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
   
 - 回复参数详解：
 
-     |  参数名  |     参数类型     |          参数解释           |
-  | :------: | :--------------: | :-------------------------: |
-  |  `code`  |      `int`       |   错误代码，0代表允许播放   |
-  | `msg` |     `string`     | 不允许播放时的错误提示 |
+     | 参数名 | 参数类型 |        参数解释         |
+  | :----: | :------: | :---------------------: |
+  | `code` |  `int`   | 错误代码，0代表允许播放 |
+  | `msg`  | `string` | 不允许播放时的错误提示  |
   
 
 
@@ -336,14 +337,14 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
   
 - 回复参数详解：
 
-     |  参数名  |     参数类型     |          参数解释           |
-  | :------: | :--------------: | :-------------------------: |
-  |  `code`  |      `int`       |   错误代码，0代表允许推流   |
-  | `msg` |     `string`     | 不允许推流时的错误提示 |
-  | `enableHls` | `bool` | 是否转换成hls协议 |
-  | `enableMP4` | `bool` | 是否允许mp4录制 |
-  | `enableRtxp` | `bool` | 是否允许转rtsp或rtmp |
-  | `msg` | `string` | 不允许推流时的错误提示 |
+     |    参数名    | 参数类型 |        参数解释         |
+  | :----------: | :------: | :---------------------: |
+  |    `code`    |  `int`   | 错误代码，0代表允许推流 |
+  |    `msg`     | `string` | 不允许推流时的错误提示  |
+  | `enableHls`  |  `bool`  |    是否转换成hls协议    |
+  | `enableMP4`  |  `bool`  |     是否允许mp4录制     |
+  | `enableRtxp` |  `bool`  |  是否允许转rtsp或rtmp   |
+  |    `msg`     | `string` | 不允许推流时的错误提示  |
   
   
   
@@ -385,14 +386,14 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 
   |    参数名    | 参数类型 |           参数解释            |
   | :----------: | :------: | :---------------------------: |
-  |    `app`     | `string` |           录制的流应用名            |
+  |    `app`     | `string` |        录制的流应用名         |
   | `file_name`  | `string` |            文件名             |
-  | `file_path`  | `string` |         文件绝对路径         |
+  | `file_path`  | `string` |         文件绝对路径          |
   | `file_size`  |  `int`   |      文件大小，单位字节       |
-  |   `folder`   | `string` |         文件所在目录路径         |
+  |   `folder`   | `string` |       文件所在目录路径        |
   | `start_time` | `string` |        开始录制事件戳         |
-  |   `stream`   | `string` |             录制的流ID              |
-  |  `time_len`  |  `int`   |           录制时长，单位秒            |
+  |   `stream`   | `string` |          录制的流ID           |
+  |  `time_len`  |  `int`   |       录制时长，单位秒        |
   |    `url`     | `string` | http/rtsp/rtmp点播相对url路径 |
   |   `vhost`    | `string` |          流虚拟主机           |
   
@@ -482,9 +483,9 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
   
 - 回复参数详解：
 
-     |  参数名  |     参数类型     |          参数解释           |
-  | :------: | :--------------: | :-------------------------: |
-  |  `code`  |      `int`       |   请固定返回0   |
+     | 参数名  | 参数类型 |                       参数解释                       |
+  | :-----: | :------: | :--------------------------------------------------: |
+  | `code`  |  `int`   |                     请固定返回0                      |
   | `realm` | `string` | 该rtsp流是否需要rtsp专有鉴权，空字符串代码不需要鉴权 |
   
 
@@ -527,19 +528,19 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
   
 - 请求参数详解：
 
-  |  参数名  |     参数类型     |           参数解释           |
-  | :------: | :--------------: | :--------------------------: |
-  |  `app`   |     `string`     |           流应用名           |
-  |   `id`   |     `string`     |        TCP链接唯一ID         |
-  |   `ip`   |     `string`     |         rtsp播放器ip         |
-  |   `must_no_encrypt`   |     `bool`     |         请求的密码是否必须为明文(base64鉴权需要明文密码)         |
-  | `params` |     `string`     |         rtsp url参数         |
-  |  `port`  | `unsigned short` |       rtsp播放器端口号       |
-  | `realm`  |     `string`     |    rtsp播放鉴权加密realm     |
-  | `schema` |     `string`     | rtsp或rtsps |
-  | `stream` |     `string`     |             流ID             |
-  | `user_name` |     `string`     |             播放用户名             |
-  | `vhost`  |     `string`     |          流虚拟主机          |
+  |      参数名       |     参数类型     |                     参数解释                     |
+  | :---------------: | :--------------: | :----------------------------------------------: |
+  |       `app`       |     `string`     |                     流应用名                     |
+  |       `id`        |     `string`     |                  TCP链接唯一ID                   |
+  |       `ip`        |     `string`     |                   rtsp播放器ip                   |
+  | `must_no_encrypt` |      `bool`      | 请求的密码是否必须为明文(base64鉴权需要明文密码) |
+  |     `params`      |     `string`     |                   rtsp url参数                   |
+  |      `port`       | `unsigned short` |                 rtsp播放器端口号                 |
+  |      `realm`      |     `string`     |              rtsp播放鉴权加密realm               |
+  |     `schema`      |     `string`     |                   rtsp或rtsps                    |
+  |     `stream`      |     `string`     |                       流ID                       |
+  |    `user_name`    |     `string`     |                    播放用户名                    |
+  |      `vhost`      |     `string`     |                    流虚拟主机                    |
   
 - 默认回复:
 
@@ -562,12 +563,12 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
   
 - 回复参数详解：
 
-     |  参数名  |     参数类型     |          参数解释           |
-  | :------: | :--------------: | :-------------------------: |
-  |  `code`  |      `int`       |   错误代码，0代表允许播放   |
-  | `msg` |     `string`     | 播放鉴权失败时的错误提示 |
-  | `encrypted` | `bool` | 用户密码是否已加密 |
-  | `passwd` | `string` | 用户密码 |
+     |   参数名    | 参数类型 |         参数解释         |
+  | :---------: | :------: | :----------------------: |
+  |   `code`    |  `int`   | 错误代码，0代表允许播放  |
+  |    `msg`    | `string` | 播放鉴权失败时的错误提示 |
+  | `encrypted` |  `bool`  |    用户密码是否已加密    |
+  |  `passwd`   | `string` |         用户密码         |
   
   
 
@@ -603,13 +604,13 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
   
 - 请求参数详解：
 
-  |  参数名  |     参数类型     |           参数解释           |
-  | :------: | :--------------: | :--------------------------: |
-  |   `id`   |     `string`     |        TCP链接唯一ID         |
-  |   `ip`   |     `string`     |         telnet 终端ip         |
-  |   `passwd`   |     `bool`     |         telnet 终端登录用户密码         |
-  |  `port`  | `unsigned short` |       telnet 终端端口号       |
-  | `user_name` |     `string`     |             telnet 终端登录用户名             |
+  |   参数名    |     参数类型     |        参数解释         |
+  | :---------: | :--------------: | :---------------------: |
+  |    `id`     |     `string`     |      TCP链接唯一ID      |
+  |    `ip`     |     `string`     |      telnet 终端ip      |
+  |  `passwd`   |      `bool`      | telnet 终端登录用户密码 |
+  |   `port`    | `unsigned short` |    telnet 终端端口号    |
+  | `user_name` |     `string`     |  telnet 终端登录用户名  |
   
 - 默认回复:
 
@@ -630,10 +631,10 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
   
 - 回复参数详解：
 
-     |  参数名  |     参数类型     |          参数解释           |
-  | :------: | :--------------: | :-------------------------: |
-  |  `code`  |      `int`       |   错误代码，0代表允许登录telnet   |
-  | `msg` |     `string`     | 不允许登录telnet时的错误提示 |
+     | 参数名 | 参数类型 |           参数解释            |
+  | :----: | :------: | :---------------------------: |
+  | `code` |  `int`   | 错误代码，0代表允许登录telnet |
+  | `msg`  | `string` | 不允许登录telnet时的错误提示  |
   
 
 
@@ -725,12 +726,12 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
   
 - 请求参数详解：
 
-|  参数名  | 参数类型 |   参数解释   |
-| :------: | :------: | :----------: |
-|  `app`   | `string` |   流应用名   |
-| `schema` | `string` |  rtsp或rtmp  |
-| `stream` | `string` |     流ID     |
-| `vhost`  | `string` |  流虚拟主机  |
+|  参数名  | 参数类型 |  参数解释  |
+| :------: | :------: | :--------: |
+|  `app`   | `string` |  流应用名  |
+| `schema` | `string` | rtsp或rtmp |
+| `stream` | `string` |    流ID    |
+| `vhost`  | `string` | 流虚拟主机 |
 
 - 默认回复:
 
@@ -751,10 +752,10 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
   
 - 回复参数详解：
 
-     |  参数名  |     参数类型     |          参数解释           |
-  | :------: | :--------------: | :-------------------------: |
-  |  `code`  |      `int`       |   请固定返回0   |
-  | `close` |     `bool`     | 是否关闭推流或拉流 |
+     | 参数名  | 参数类型 |      参数解释      |
+  | :-----: | :------: | :----------------: |
+  | `code`  |  `int`   |    请固定返回0     |
+  | `close` |  `bool`  | 是否关闭推流或拉流 |
   
 
 
@@ -820,5 +821,119 @@ on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
   }
   ```
   
+
+
+
+### 15、on_server_started
+- 解释:
+
+    服务器启动事件，可以用于监听服务器崩溃重启；此事件对回复不敏感。
+
+- 触发请求：
+
+  ```http
+  POST /index/hook/on_server_started HTTP/1.1
+  Accept: */*
+  Accept-Language: zh-CN,zh;q=0.8
+  Connection: keep-alive
+  Content-Length: 3096
+  Content-Type: application/json
+  Host: 127.0.0.1
+  Tools: ZLMediaKit
+  User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36
   
+  {
+     "api.apiDebug" : "1",
+     "api.secret" : "035c73f7-bb6b-4889-a715-d9eb2d1925cc",
+     "ffmpeg.bin" : "/usr/local/bin/ffmpeg",
+     "ffmpeg.cmd" : "%s -re -i %s -c:a aac -strict -2 -ar 44100 -ab 48k -c:v libx264 -f flv %s",
+     "ffmpeg.log" : "./ffmpeg/ffmpeg.log",
+     "general.addMuteAudio" : "1",
+     "general.enableVhost" : "1",
+     "general.flowThreshold" : "1024",
+     "general.maxStreamWaitMS" : "5000",
+     "general.publishToHls" : "1",
+     "general.publishToMP4" : "0",
+     "general.publishToRtxp" : "1",
+     "general.resetWhenRePlay" : "1",
+     "general.streamNoneReaderDelayMS" : "5000",
+     "general.ultraLowDelay" : "1",
+     "hls.fileBufSize" : "65536",
+     "hls.filePath" : "./httpRoot",
+     "hls.segDur" : "2",
+     "hls.segNum" : "3",
+     "hls.segRetain" : "5",
+     "hook.admin_params" : "secret=035c73f7-bb6b-4889-a715-d9eb2d1925cc",
+     "hook.enable" : "1",
+     "hook.on_flow_report" : "https://127.0.0.1/index/hook/on_flow_report",
+     "hook.on_http_access" : "https://127.0.0.1/index/hook/on_http_access",
+     "hook.on_play" : "https://127.0.0.1/index/hook/on_play",
+     "hook.on_publish" : "https://127.0.0.1/index/hook/on_publish",
+     "hook.on_record_mp4" : "https://127.0.0.1/index/hook/on_record_mp4",
+     "hook.on_rtsp_auth" : "https://127.0.0.1/index/hook/on_rtsp_auth",
+     "hook.on_rtsp_realm" : "https://127.0.0.1/index/hook/on_rtsp_realm",
+     "hook.on_server_started" : "http://127.0.0.1/index/hook/on_server_started",
+     "hook.on_shell_login" : "https://127.0.0.1/index/hook/on_shell_login",
+     "hook.on_stream_changed" : "https://127.0.0.1/index/hook/on_stream_changed",
+     "hook.on_stream_none_reader" : "https://127.0.0.1/index/hook/on_stream_none_reader",
+     "hook.on_stream_not_found" : "https://127.0.0.1/index/hook/on_stream_not_found",
+     "hook.timeoutSec" : "10",
+     "http.charSet" : "utf-8",
+     "http.keepAliveSecond" : "15",
+     "http.maxReqCount" : "100",
+     "http.maxReqSize" : "4096",
+     "http.notFound" : "<html><head><title>404 Not Found</title></head><body bgcolor=\"white\"><center><h1>您访问的资源不存在</h1></center><hr><center>ZLMediaKit-4.0</center></body></html>",
+     "http.port" : "80",
+     "http.rootPath" : "./httpRoot",
+     "http.sendBufSize" : "65536",
+     "http.sslport" : "443",
+     "multicast.addrMax" : "239.255.255.255",
+     "multicast.addrMin" : "239.0.0.0",
+     "multicast.udpTTL" : "64",
+     "record.appName" : "record",
+     "record.fastStart" : "0",
+     "record.fileBufSize" : "65536",
+     "record.filePath" : "./httpRoot",
+     "record.fileRepeat" : "0",
+     "record.fileSecond" : "3600",
+     "record.sampleMS" : "500",
+     "rtmp.handshakeSecond" : "15",
+     "rtmp.keepAliveSecond" : "15",
+     "rtmp.modifyStamp" : "1",
+     "rtmp.port" : "1935",
+     "rtp.audioMtuSize" : "600",
+     "rtp.clearCount" : "10",
+     "rtp.cycleMS" : "46800000",
+     "rtp.maxRtpCount" : "50",
+     "rtp.videoMtuSize" : "1400",
+     "rtsp.authBasic" : "0",
+     "rtsp.directProxy" : "1",
+     "rtsp.handshakeSecond" : "15",
+     "rtsp.keepAliveSecond" : "15",
+     "rtsp.modifyStamp" : "0",
+     "rtsp.port" : "554",
+     "rtsp.sslport" : "322",
+     "shell.maxReqSize" : "1024",
+     "shell.port" : "9000"
+  }
+  ```
   
+- 请求参数详解：
+  配置文件json对象
+
+- 默认回复:
+
+  ```http
+  HTTP/1.1 200 OK
+  Connection: keep-alive
+  Content-Length: 51
+  Content-Type: application/json; charset=utf-8
+  Date: Fri, Sep 20 2019 08:55:49 GMT
+  Keep-Alive: timeout=10, max=100
+  Server: ZLMediaKit-4.0
+  
+  {
+     "code" : 0,
+     "msg" : "success
+  }
+  ```
