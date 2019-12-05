@@ -19,7 +19,10 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
       "/index/api/kick_sessions",
       "/index/api/restartServer",
       "/index/api/setServerConfig",
-      "/index/api/isMediaOnline"
+      "/index/api/isMediaOnline",
+      "/index/api/startRecord",
+      "/index/api/stopRecord",
+      "/index/api/getRecordStatus"
       
 ```
 
@@ -547,5 +550,89 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
     {
        "code" : 0,
        "online" : true #是否在线
+    }
+    ```
+    
+    
+### 17、`/index/api/startRecord`
+
+  - 功能：开始录制hls或MP4
+
+  - 范例：[http://127.0.0.1/index/api/startRecord?type=1&vhost=`__defaultVhost__`&app=live&stream=obs&wait_for_record=1&continue_record=1](http://127.0.0.1/index/api/startRecord?type=1&vhost=__defaultVhost__&app=live&stream=obs&wait_for_record=1&continue_record=1)
+
+  - 参数：
+
+    |      参数       | 是否必选 |                             释意                             | 类型   |
+    | :-------------: | :------: | :----------------------------------------------------------: | ------ |
+    |     secret      |    Y     | api操作密钥(配置文件配置)，如果操作ip是127.0.0.1，则不需要此参数 | string |
+    |      type       |    Y     |                        0为hls，1为mp4                        | 0/1    |
+    |      vhost      |    Y     |               虚拟主机，例如`__defaultVost__`                | string |
+    |       app       |    Y     |                      应用名，例如 live                       | string |
+    |     stream      |    Y     |                        流id，例如 obs                        | string |
+    | wait_for_record |    Y     |       1代表等待流注册后再录制，置0在流未注册时返回失败       | 0/1    |
+    | continue_record |    Y     |           流注销时是否继续等待录制还是立即停止录制           | 0/1    |
+
+
+  - 响应：
+
+    ```json
+    {
+       "code" : 0,
+       "result" : 0 #0代表成功，负数代表失败及原因
+    }
+    ```
+    
+    
+### 18、`/index/api/stopRecord`
+
+  - 功能：判断直播流是否在线
+
+  - 范例：[http://127.0.0.1/index/api/stopRecord?type=1&vhost=`__defaultVhost__`&app=live&stream=obs](http://127.0.0.1/index/api/stopRecord?type=1&vhost=__defaultVhost__&app=live&stream=obs)
+
+  - 参数：
+
+    |  参数  | 是否必选 |                             释意                             |
+    | :----: | :------: | :----------------------------------------------------------: |
+    | secret |    Y     | api操作密钥(配置文件配置)，如果操作ip是127.0.0.1，则不需要此参数 |
+    |      type       |    Y     |                        0为hls，1为mp4                        |
+    | vhost  |    Y     |               虚拟主机，例如`__defaultVost__`                |
+    |  app   |    Y     |                      应用名，例如 live                       |
+    | stream |    Y     |                        流id，例如 obs                        |
+
+
+  - 响应：
+
+    ```json
+    {
+       "code" : 0,
+       "result" : 1 # 1:停止录制成功，0:失败，原因是不存在该录制行为
+    }
+    ```
+    
+    
+    
+### 19、`/index/api/getRecordStatus`
+
+  - 功能：判断直播流是否在线
+
+  - 范例：[http://127.0.0.1/index/api/getRecordStatus?type=1&vhost=`__defaultVhost__`&app=live&stream=obs](http://127.0.0.1/index/api/getRecordStatus?type=1&vhost=__defaultVhost__&app=live&stream=obs)
+
+  - 参数：
+
+    |  参数  | 是否必选 |                             释意                             |
+    | :----: | :------: | :----------------------------------------------------------: |
+    | secret |    Y     | api操作密钥(配置文件配置)，如果操作ip是127.0.0.1，则不需要此参数 |
+    |      type       |    Y     |                        0为hls，1为mp4                        |
+    | vhost  |    Y     |               虚拟主机，例如`__defaultVost__`                |
+    |  app   |    Y     |                      应用名，例如 live                       |
+    | stream |    Y     |                        流id，例如 obs                        |
+
+
+  - 响应：
+
+    ```json
+    {
+       "code" : 0,
+       "status" : 1 #0:未录制,1:等待流注册，注册成功后立即开始录制,2:流已注册，并且正在录制
     }
     ```
