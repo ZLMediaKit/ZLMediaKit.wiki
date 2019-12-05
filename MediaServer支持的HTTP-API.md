@@ -585,7 +585,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
     
 ### 18、`/index/api/stopRecord`
 
-  - 功能：判断直播流是否在线
+  - 功能：停止录制流
 
   - 范例：[http://127.0.0.1/index/api/stopRecord?type=1&vhost=`__defaultVhost__`&app=live&stream=obs](http://127.0.0.1/index/api/stopRecord?type=1&vhost=__defaultVhost__&app=live&stream=obs)
 
@@ -613,7 +613,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
     
 ### 19、`/index/api/getRecordStatus`
 
-  - 功能：判断直播流是否在线
+  - 功能：获取流录制状态
 
   - 范例：[http://127.0.0.1/index/api/getRecordStatus?type=1&vhost=`__defaultVhost__`&app=live&stream=obs](http://127.0.0.1/index/api/getRecordStatus?type=1&vhost=__defaultVhost__&app=live&stream=obs)
 
