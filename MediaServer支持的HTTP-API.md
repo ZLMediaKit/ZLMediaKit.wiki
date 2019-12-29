@@ -244,7 +244,8 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
       "data" : [
       {
          "app" : "live",  # 应用名
-         "readerCount" : 0, # 总观看人数(包括rtsp/rtmp)
+         "readerCount" : 0, # 本协议观看人数
+         "totalReaderCount" : 0, # 观看总人数，包括hls/rtsp/rtmp/http-flv/ws-flv
          "schema" : "rtsp", # 协议
          "stream" : "obs", # 流id
          "tracks" : [    # 音视频轨道
@@ -263,7 +264,8 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
       },
       {
          "app" : "live",
-         "readerCount" : 0,
+         "readerCount" : 0, # 本协议观看人数
+         "totalReaderCount" : 0, # 观看总人数，包括hls/rtsp/rtmp/http-flv/ws-flv
          "schema" : "rtmp",
          "stream" : "obs",
          "tracks" : [
@@ -281,9 +283,9 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
          "vhost" : "__defaultVhost__"
       }
       ]
-    }
+}
     ```
-
+    
     
 
 ### 7、`/index/api/close_stream`
@@ -688,7 +690,8 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
     {
       "code" : 0,
       "online" : true, # 是否在线
-      "readerCount" : 0, # 总观看人数（包括rtsp/rtmp）
+      "readerCount" : 0, # 本协议观看人数
+      "totalReaderCount" : 0, # 观看总人数，包括hls/rtsp/rtmp/http-flv/ws-flv
       "tracks" : [ # 轨道列表
           {
             "codec_id" : 0,  # H264 = 0, H265 = 1, AAC = 2
