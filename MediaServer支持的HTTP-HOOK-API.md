@@ -66,11 +66,8 @@ on_server_started=https://127.0.0.1/index/hook/on_server_started
   {
      "app" : "live",
      "duration" : 6,
-     "id" : "140526827536960",
-     "ip" : "10.0.17.132",
      "params" : "token=1677193e-1244-49f2-8868-13b3fcc31b17",
      "player" : false,
-     "port" : 64894,
      "schema" : "rtmp",
      "stream" : "obs",
      "totalBytes" : 1508161,
@@ -83,11 +80,8 @@ on_server_started=https://127.0.0.1/index/hook/on_server_started
   | :----------: | :--------------: | :--------------------------------------: |
   |    `app`     |     `string`     |                 流应用名                 |
   |  `duration`  |      `int`       |         tcp链接维持时间，单位秒          |
-  |     `id`     |     `string`     |              TCP链接唯一ID               |
-  |     `ip`     |     `string`     |             播放器或推流器ip             |
   |   `params`   |     `string`     |            推流或播放url参数             |
   |   `player`   |      `bool`      |       true为播放器，false为推流器        |
-  |    `port`    | `unsigned short` |           播放器或推流器端口号           |
   |   `schema`   |     `string`     | 播放或推流的协议，可能是rtsp、rtmp、http |
   |   `stream`   |     `string`     |                   流ID                   |
   | `totalBytes` |      `int`       |       耗费上下行流量总和，单位字节       |
