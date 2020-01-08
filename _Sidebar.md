@@ -16,3 +16,6 @@
  - [RTSP推流流程](https://github.com/zlmediakit/ZLMediaKit/wiki/RTSP%E6%8E%A8%E6%B5%81%E6%B5%81%E7%A8%8B)
  - [流媒体相关技术介绍](https://github.com/zlmediakit/ZLMediaKit/wiki/%E6%B5%81%E5%AA%92%E4%BD%93%E7%9B%B8%E5%85%B3%E6%8A%80%E6%9C%AF%E4%BB%8B%E7%BB%8D)
 - [直播延时的本质](https://github.com/xiongziliang/ZLMediaKit/wiki/%E7%9B%B4%E6%92%AD%E5%BB%B6%E6%97%B6%E7%9A%84%E6%9C%AC%E8%B4%A8)
+
+### 代码解读
+ - [onceToken对象](https://github.com/xiongziliang/ZLMediaKit/wiki/%E4%BB%A3%E7%A0%81%E7%AF%87%E4%B9%8BonceToken)
