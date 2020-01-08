@@ -50,11 +50,6 @@ rtmp类型的流媒体源也支持`http-flv`、`websocket`直播，对应的url�
 
 一般而言，上述url在ZLMediaKit都有效，因为ZLMediaKit默认转换流媒体源。
 
-**需要指出的是，出于安全的考虑，通过url参数指定vhost的方式只在通过ip访问时有效，如果用域名访问且指定其他虚拟主机将无效**
-
-例如以下url: rtsp://somedomain.com/live/0?vhost=otherdomain.com将访问的虚拟主机还是somedomain.com
-
-
 ## 4、点播url
 ZLMediaKit的点播一般通过mp4文件来实现，推荐大家使用http mp4点播，这样是最简单，服务器也无需解复用mp4文件，当然ZLMediaKit目前也支持rtsp、rtmp、http-flv、websocket-flv的mp4点播，
 对应的url跟直播url类似，不在赘述，这里只介绍区别。
