@@ -502,7 +502,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
 
 
-### 14、`/index/api/addFFmpegSource`(目前windows下无效)
+### 14、`/index/api/addFFmpegSource`
 
   - 功能：通过fork FFmpeg进程的方式拉流代理，支持任意协议
 
@@ -530,7 +530,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
 
 
 
-### 15、`/index/api/delFFmpegSource`(目前windows下无效)
+### 15、`/index/api/delFFmpegSource`
 
   - 功能：关闭ffmpeg拉流代理
 
