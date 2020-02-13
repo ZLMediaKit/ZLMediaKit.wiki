@@ -73,7 +73,8 @@ on_server_started=https://127.0.0.1/index/hook/on_server_started
      "totalBytes" : 1508161,
      "vhost" : "__defaultVhost__",
      "ip" : "192.168.0.21",
-     "port" : 55345
+     "port" : 55345,
+     "id" : "140259799100960"
   }
   ```
 - 请求参数详解：
@@ -90,6 +91,7 @@ on_server_started=https://127.0.0.1/index/hook/on_server_started
   |   `vhost`    | `string` |                流虚拟主机                |
   |     `ip`     | `string` |                 客户端ip                 |
   |    `port`    |  `int`   |               客户端端口号               |
+  |     `id`     | `string` |              TCP链接唯一ID               |
 
   
 
