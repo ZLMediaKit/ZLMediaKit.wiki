@@ -754,7 +754,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
   - 响应：
 
     ```json
-    # 搜索文件夹列表：period = 2020-01
+    # 搜索文件夹列表(按照前缀匹配规则)：period = 2020-01
     {
        "code" : 0,
        "data" : {
