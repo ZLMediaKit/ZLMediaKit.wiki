@@ -737,8 +737,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
     
 ### 22、`/index/api/getMp4RecordFile`
 
-  - 功能：获取rtp代理时的某路ssrc rtp信息
-
+  - 功能：搜索文件系统，获取流对应的录像文件列表或日期文件夹列表
   - 范例：[http://127.0.0.1/index/api/getMp4RecordFile?vhost=`__defaultVhost__`&app=live&stream=ss&period=2020-01](http://127.0.0.1/index/api/getMp4RecordFile?vhost=__defaultVhost__&app=live&stream=ss&period=2020-01)
 
   - 参数：
