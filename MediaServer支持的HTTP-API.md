@@ -24,7 +24,8 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
       "/index/api/stopRecord",
       "/index/api/getRecordStatus",
       "/index/api/getMediaInfo",
-      "/index/api/getSsrcInfo"
+      "/index/api/getSsrcInfo",
+      "/index/api/getMp4RecordFile"
       
 ```
 
@@ -734,3 +735,54 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
     ```
     
     
+### 22、`/index/api/getMp4RecordFile`
+
+  - 功能：获取rtp代理时的某路ssrc rtp信息
+
+  - 范例：[http://127.0.0.1/index/api/getMp4RecordFile?vhost=`__defaultVhost__`&app=live&stream=ss&period=2020-01](http://127.0.0.1/index/api/getMp4RecordFile?vhost=__defaultVhost__&app=live&stream=ss&period=2020-01)
+
+  - 参数：
+
+    |  参数  | 是否必选 |                             释意                             |
+    | :----: | :------: | :----------------------------------------------------------: |
+    | secret |    Y     | api操作密钥(配置文件配置)，如果操作ip是127.0.0.1，则不需要此参数 |
+    | vhost  |    Y     |                        流的虚拟主机名                        |
+    |  app   |    Y     |                          流的应用名                          |
+    | stream |    Y     |                            流的ID                            |
+    | period |    Y     | 流的录像日期，格式为2020-02-01,如果不是完整的日期，那么是搜索录像文件夹列表，否是搜索对应日期下的mp4文件列表 |
+
+
+  - 响应：
+
+    ```json
+    # 搜索文件夹列表：period = 2020-01
+    {
+       "code" : 0,
+       "data" : {
+          "paths" : [ "2020-01-25", "2020-01-24" ],
+          "rootPath" : "/www/record/live/ss/"
+       }
+    }
+    
+    # 搜索mp4文件列表：period = 2020-01-24
+    {
+       "code" : 0,
+       "data" : {
+          "paths" : [
+             "22-20-30.mp4",
+             "22-13-12.mp4",
+             "21-57-07.mp4",
+             "21-19-18.mp4",
+             "21-24-21.mp4",
+             "21-15-10.mp4",
+             "22-14-14.mp4"
+          ],
+          "rootPath" : "/www/live/ss/2020-01-24/"
+       }
+    }
+    
+    ```
+    
+    
+
+
