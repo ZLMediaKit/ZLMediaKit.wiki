@@ -71,21 +71,25 @@ on_server_started=https://127.0.0.1/index/hook/on_server_started
      "schema" : "rtmp",
      "stream" : "obs",
      "totalBytes" : 1508161,
-     "vhost" : "__defaultVhost__"
+     "vhost" : "__defaultVhost__",
+     "ip" : "192.168.0.21",
+     "port" : 55345
   }
   ```
 - 请求参数详解：
 
-  |    参数名    |     参数类型     |                 参数解释                 |
-  | :----------: | :--------------: | :--------------------------------------: |
-  |    `app`     |     `string`     |                 流应用名                 |
-  |  `duration`  |      `int`       |         tcp链接维持时间，单位秒          |
-  |   `params`   |     `string`     |            推流或播放url参数             |
-  |   `player`   |      `bool`      |       true为播放器，false为推流器        |
-  |   `schema`   |     `string`     | 播放或推流的协议，可能是rtsp、rtmp、http |
-  |   `stream`   |     `string`     |                   流ID                   |
-  | `totalBytes` |      `int`       |       耗费上下行流量总和，单位字节       |
-  |   `vhost`    |     `string`     |                流虚拟主机                |
+  |    参数名    | 参数类型 |                 参数解释                 |
+  | :----------: | :------: | :--------------------------------------: |
+  |    `app`     | `string` |                 流应用名                 |
+  |  `duration`  |  `int`   |         tcp链接维持时间，单位秒          |
+  |   `params`   | `string` |            推流或播放url参数             |
+  |   `player`   |  `bool`  |       true为播放器，false为推流器        |
+  |   `schema`   | `string` | 播放或推流的协议，可能是rtsp、rtmp、http |
+  |   `stream`   | `string` |                   流ID                   |
+  | `totalBytes` |  `int`   |       耗费上下行流量总和，单位字节       |
+  |   `vhost`    | `string` |                流虚拟主机                |
+  |     `ip`     | `string` |                 客户端ip                 |
+  |    `port`    |  `int`   |               客户端端口号               |
 
   
 
