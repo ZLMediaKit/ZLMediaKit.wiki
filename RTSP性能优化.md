@@ -13,7 +13,7 @@
 - malloc库：连接jemalloc
 - 网络： 127.0.0.1本地循环网络
 - 测试客户端：[test_benchmark](https://github.com/xiongziliang/ZLMediaKit/blob/master/tests/test_benchmark.cpp)
-- 测试服务器：[MediaServer][https://github.com/xiongziliang/ZLMediaKit/tree/master/server]
+- 测试服务器：[MediaServer](https://github.com/xiongziliang/ZLMediaKit/tree/master/server)
 - 测试码流：4K H264的RTSP流，通过MP4 Rtsp点播实现，文件200秒，190MB,码流大概8Mb/s
 - 测试方法：通过test_benchmark播放500路RTSP 4K点播，总码流大概4Gb/s，分别测试新老版本的MediaServer的进程。
 
