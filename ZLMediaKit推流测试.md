@@ -8,6 +8,7 @@ ffmpeg -re -i "/path/to/test.mp4" -vcodec h264 -acodec aac -f rtsp -rtsp_transpo
 
 - 2、使用rtmp方式推流
 ```bash
+#如果未安装FFmpeg，你也可以用obs推流
 ffmpeg -re -i "/path/to/test.mp4" -vcodec h264 -acodec aac -f flv rtmp://127.0.0.1/live/test
 ```
 
