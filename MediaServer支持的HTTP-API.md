@@ -83,6 +83,7 @@ typedef enum {
 
     ```json
     {
+       "code" : 0,
        "data" : [
           {
              "delay" : 0, # 该线程延时
@@ -110,6 +111,7 @@ typedef enum {
 
     ```json
     {
+       "code" : 0,
        "data" : [
           {
              "delay" : 0, # 该线程延时
