@@ -61,6 +61,6 @@ ffplay -i rtmp://xxxxxxx -fflags nobuffer
 
 
 
-## 对于延时的更多信息
+## 关于延时的更多信息
 [直播延时的本质](https://github.com/xiongziliang/ZLMediaKit/wiki/%E7%9B%B4%E6%92%AD%E5%BB%B6%E6%97%B6%E7%9A%84%E6%9C%AC%E8%B4%A8)
 
