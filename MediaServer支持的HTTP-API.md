@@ -327,7 +327,7 @@ typedef enum {
     
     
 
-### 7、`/index/api/close_stream`
+### 7、`/index/api/close_stream`(已过期，请使用close_streams接口替换)
 
   - 功能：关闭流(目前所有类型的流都支持关闭)
 
@@ -514,7 +514,7 @@ typedef enum {
 
 
 
-### 13、`/index/api/delStreamProxy`
+### 13、`/index/api/delStreamProxy(已过期，请使用close_streams接口替代)`
 
   - 功能：关闭拉流代理
 
@@ -569,7 +569,7 @@ typedef enum {
 
 
 
-### 15、`/index/api/delFFmpegSource`
+### 15、`/index/api/delFFmpegSource(已过期，请使用close_streams接口替代)`
 
   - 功能：关闭ffmpeg拉流代理
 
@@ -595,7 +595,7 @@ typedef enum {
     ```
     
     
-### 16、`/index/api/isMediaOnline`
+### 16、`/index/api/isMediaOnline(已过期，请使用getMediaList接口替代)`
 
   - 功能：判断直播流是否在线
 
@@ -623,7 +623,7 @@ typedef enum {
     
     
     
-### 17、`/index/api/getMediaInfo`
+### 17、`/index/api/getMediaInfo(已过期，请使用getMediaList接口替代)`
 
   - 功能：获取流相关信息
 
