@@ -291,6 +291,7 @@ typedef enum {
             {
                "channels" : 1, # 音频通道数
                "codec_id" : 2, # H264 = 0, H265 = 1, AAC = 2, G711A = 3, G711U = 4
+               "codec_id_name" : "CodecAAC", # 编码类型名称 
                "codec_type" : 1, # Video = 0, Audio = 1
                "ready" : true, # 轨道是否准备就绪
                "sample_bit" : 16, # 音频采样位数
@@ -298,6 +299,7 @@ typedef enum {
             },
             {
                "codec_id" : 0, # H264 = 0, H265 = 1, AAC = 2, G711A = 3, G711U = 4
+               "codec_id_name" : "CodecH264", # 编码类型名称  
                "codec_type" : 0, # Video = 0, Audio = 1
                "fps" : 59,  # 视频fps
                "height" : 720, # 视频高
@@ -638,6 +640,7 @@ typedef enum {
             {
                "channels" : 1, # 音频通道数
                "codec_id" : 2, # H264 = 0, H265 = 1, AAC = 2, G711A = 3, G711U = 4
+               "codec_id_name" : "CodecAAC", # 编码类型名称 
                "codec_type" : 1, # Video = 0, Audio = 1
                "ready" : true, # 轨道是否准备就绪
                "sample_bit" : 16, # 音频采样位数
@@ -645,6 +648,7 @@ typedef enum {
             },
             {
                "codec_id" : 0, # H264 = 0, H265 = 1, AAC = 2, G711A = 3, G711U = 4
+               "codec_id_name" : "CodecH264", # 编码类型名称  
                "codec_type" : 0, # Video = 0, Audio = 1
                "fps" : 59,  # 视频fps
                "height" : 720, # 视频高
