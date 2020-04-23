@@ -514,7 +514,7 @@ typedef enum {
 
 
 
-### 13、`/index/api/delStreamProxy(已过期，请使用close_streams接口替代)`
+### 13、`/index/api/delStreamProxy(流注册成功后，也可以使用close_streams接口替代)`
 
   - 功能：关闭拉流代理
 
@@ -569,7 +569,7 @@ typedef enum {
 
 
 
-### 15、`/index/api/delFFmpegSource(已过期，请使用close_streams接口替代)`
+### 15、`/index/api/delFFmpegSource(流注册成功后，也可以使用close_streams接口替代)`
 
   - 功能：关闭ffmpeg拉流代理
 
