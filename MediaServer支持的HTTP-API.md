@@ -289,38 +289,24 @@ typedef enum {
          "stream" : "obs", # 流id
          "tracks" : [    # 音视频轨道
             {
-               "codec_id" : 0,  # H264 = 0, H265 = 1, AAC = 2
-               "codec_type" : 0, # Video = 0, Audio = 1
-               "ready" : true # 轨道是否准备就绪
+               "channels" : 1, # 音频通道数
+               "codec_id" : 2, # H264 = 0, H265 = 1, AAC = 2, G711A = 3, G711U = 4
+               "codec_type" : 1, # Video = 0, Audio = 1
+               "ready" : true, # 轨道是否准备就绪
+               "sample_bit" : 16, # 音频采样位数
+               "sample_rate" : 8000 # 音频采样率
             },
             {
-               "codec_id" : 2,
-               "codec_type" : 1,
-               "ready" : true
+               "codec_id" : 0, # H264 = 0, H265 = 1, AAC = 2, G711A = 3, G711U = 4
+               "codec_type" : 0, # Video = 0, Audio = 1
+               "fps" : 59,  # 视频fps
+               "height" : 720, # 视频高
+               "ready" : true,  # 轨道是否准备就绪
+               "width" : 1280 # 视频宽
             }
          ],
          "vhost" : "__defaultVhost__" # 虚拟主机名
-      },
-      {
-         "app" : "live",
-         "readerCount" : 0, # 本协议观看人数
-         "totalReaderCount" : 0, # 观看总人数，包括hls/rtsp/rtmp/http-flv/ws-flv
-         "schema" : "rtmp",
-         "stream" : "obs",
-         "tracks" : [
-            {
-               "codec_id" : 0,
-               "codec_type" : 0,
-               "ready" : true
-            },
-            {
-               "codec_id" : 2,
-               "codec_type" : 1,
-               "ready" : true
-            }
-         ],
-         "vhost" : "__defaultVhost__"
-      }
+       }
       ]
     }
     ```
@@ -649,16 +635,22 @@ typedef enum {
       "readerCount" : 0, # 本协议观看人数
       "totalReaderCount" : 0, # 观看总人数，包括hls/rtsp/rtmp/http-flv/ws-flv
       "tracks" : [ # 轨道列表
-          {
-            "codec_id" : 0,  # H264 = 0, H265 = 1, AAC = 2
-            "codec_type" : 0, # Video = 0, Audio = 1
-            "ready" : true # 轨道是否准备就绪
-          },
-          {
-             "codec_id" : 2,
-             "codec_type" : 1,
-             "ready" : true
-          }
+            {
+               "channels" : 1, # 音频通道数
+               "codec_id" : 2, # H264 = 0, H265 = 1, AAC = 2, G711A = 3, G711U = 4
+               "codec_type" : 1, # Video = 0, Audio = 1
+               "ready" : true, # 轨道是否准备就绪
+               "sample_bit" : 16, # 音频采样位数
+               "sample_rate" : 8000 # 音频采样率
+            },
+            {
+               "codec_id" : 0, # H264 = 0, H265 = 1, AAC = 2, G711A = 3, G711U = 4
+               "codec_type" : 0, # Video = 0, Audio = 1
+               "fps" : 59,  # 视频fps
+               "height" : 720, # 视频高
+               "ready" : true,  # 轨道是否准备就绪
+               "width" : 1280 # 视频宽
+            }
       ]
     }
     ```
