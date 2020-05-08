@@ -274,7 +274,7 @@ on_server_started=https://127.0.0.1/index/hook/on_server_started
 
 - 解释:
 
-   rtsp/rtmp推流鉴权事件。
+   rtsp/rtmp/rtp推流鉴权事件。
 - 触发请求：
 
   ```http
