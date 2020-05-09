@@ -26,7 +26,7 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
       "/index/api/startRecord",
       "/index/api/stopRecord",
       "/index/api/getRecordStatus",
-      
+      "/index/api/getSnap",
 ```
 
 其中POST方式，参数既可以使用urlencoded方式也可以使用json方式。
@@ -814,9 +814,28 @@ typedef enum {
        "status" : true # false:未录制,true:正在录制
     }
     ```
+
+
+### 23、`/index/api/getSnap`
+
+  - 功能：获取流录制状态
+
+  - 范例：[http://127.0.0.1/index/api/getSnap?url=rtmp://127.0.0.1/record/robot.mp4&timeout_sec=10&expire_sec=30](http://127.0.0.1/index/api/getSnap?url=rtmp://127.0.0.1/record/robot.mp4&timeout_sec=10&expire_sec=30)
+
+  - 参数：
+
+    |    参数     | 是否必选 |                             释意                             |
+    | :---------: | :------: | :----------------------------------------------------------: |
+    |   secret    |    Y     | api操作密钥(配置文件配置)，如果操作ip是127.0.0.1，则不需要此参数 |
+    |     url     |    Y     |       需要截图的url，可以是本机的，也可以是远程主机的        |
+    | timeout_sec |    Y     |           截图失败超时时间，防止FFmpeg一直等待截图           |
+    | expire_sec  |    Y     |      截图的过期时间，该时间内产生的截图都会作为缓存返回      |
+
+
+  - 响应：
+
+    ```json
+    jpeg格式的图片，可以在浏览器直接打开
+    ```
     
     
-
-
-
-
