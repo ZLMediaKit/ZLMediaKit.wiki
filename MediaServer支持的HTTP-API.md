@@ -818,7 +818,7 @@ typedef enum {
 
 ### 23、`/index/api/getSnap`
 
-  - 功能：获取流录制状态
+  - 功能：获取截图或生成实时截图并返回
 
   - 范例：[http://127.0.0.1/index/api/getSnap?url=rtmp://127.0.0.1/record/robot.mp4&timeout_sec=10&expire_sec=30](http://127.0.0.1/index/api/getSnap?url=rtmp://127.0.0.1/record/robot.mp4&timeout_sec=10&expire_sec=30)
 
