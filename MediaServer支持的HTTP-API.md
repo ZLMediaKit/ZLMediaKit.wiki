@@ -470,7 +470,7 @@ typedef enum {
 
 ### 12、`/index/api/addStreamProxy`
 
-  - 功能：动态添加rtsp/rtmp拉流代理(只支持H264/H265/aac负载)
+  - 功能：动态添加rtsp/rtmp/hls拉流代理(只支持H264/H265/aac/G711负载)
 
   - 范例：[http://127.0.0.1/index/api/addStreamProxy?vhost=`__defaultVhost__`&app=proxy&stream=0&enable_rtsp=1&enable_rtmp=1&url=rtmp://live.hkstv.hk.lxdns.com/live/hks2](http://127.0.0.1/index/api/addStreamProxy?vhost=__defaultVhost__&app=proxy&stream=0&enable_rtsp=1&enable_rtmp=1&url=rtmp://live.hkstv.hk.lxdns.com/live/hks2)
 
