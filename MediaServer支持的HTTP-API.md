@@ -1,3 +1,8 @@
+## 下载postman配置文件
+
+[postman配置文件.zip](https://github.com/xiongziliang/ZLMediaKit/files/4682924/ZLMediaKit.postman_collection.json.zip)
+
+
 ## API预览
 
 MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些接口全部支持GET/POST方式，
