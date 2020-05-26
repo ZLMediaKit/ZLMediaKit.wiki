@@ -201,7 +201,8 @@ on_server_started=https://127.0.0.1/index/hook/on_server_started
 
 - 解释:
 
-  播放器鉴权事件，rtsp/rtmp/http-flv/ws-flv/hls的播放都将触发此鉴权事件。
+  播放器鉴权事件，rtsp/rtmp/http-flv/ws-flv/hls的播放都将触发此鉴权事件；
+  如果流不存在，那么先触发on_play事件然后触发on_stream_not_found事件。 
   
 - 触发请求：
 
