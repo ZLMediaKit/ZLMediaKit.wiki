@@ -1,6 +1,6 @@
-## 下载postman配置文件
+## 下载postman配置文件(可以在线测试restful api)
 
-[postman配置文件.zip](https://github.com/xiongziliang/ZLMediaKit/files/4682924/ZLMediaKit.postman_collection.json.zip)
+[postman配置文件](https://github.com/xiongziliang/ZLMediaKit/tree/master/postman)
 
 
 ## API预览
