@@ -1,3 +1,6 @@
+## 提示
+最新的性能参数，请参考 [#406](https://github.com/xiongziliang/ZLMediaKit/issues/406)
+
 ## 概述
 在最近ZLMediaKit的一次提交中，我对rtsp服务器的性能做了一次[改进](https://github.com/xiongziliang/ZLMediaKit/commit/b169f94cce1ecbab50248f25ee3b33dd40602fe1),本次改进中，核心的思想是：
 - **缓存时间戳相同的RTP包(意味着是同一帧数据)，作为一个数据包进行分发**。
@@ -6,7 +9,6 @@
 
 ## 测试
 为了验证本次优化的预期目标，我在linux服务器上做了一系列的测试对比，以下是测试环境：
-最新的性能参数，请参考 [#406](https://github.com/xiongziliang/ZLMediaKit/issues/406)
 
 - 操作系统：ubuntu16 desktop 64bit
 - cpu： 4核心的Intel(R) Core(TM) i7-4790 CPU @ 3.60GHz
