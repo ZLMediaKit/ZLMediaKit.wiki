@@ -6,6 +6,7 @@
 
 ## 测试
 为了验证本次优化的预期目标，我在linux服务器上做了一系列的测试对比，以下是测试环境：
+最新的性能参数，请参考 [#406](https://github.com/xiongziliang/ZLMediaKit/issues/406)
 
 - 操作系统：ubuntu16 desktop 64bit
 - cpu： 4核心的Intel(R) Core(TM) i7-4790 CPU @ 3.60GHz
