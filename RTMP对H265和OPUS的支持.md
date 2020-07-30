@@ -6,7 +6,7 @@ rtmp/flv是直播行业事实上的标准，这两者在国内直播领域应用
 rtmp通过codec id来判断编码格式，同时通过message type来区分数据类型(包括音频包、视频包)，所以音视频的codec_id是可以相同的(相同类型不冲突即可)；
 例如H264的codec id为7，G711A的codec id也为7。
 目前国内默认定义H265的codec id为**12**(由金山云首先[实现并公布](https://github.com/ksvc/FFmpeg/wiki)).
-而对opus的rtmp扩展目前还未有广泛共识，作者在与学而思的刘连响讨论后，定义其codec id为**13**，目前已经实现了对FFmpeg(基于最新版本)的修改，添加了对[h265/opus的rtmp扩展](https://gitee.com/xia-chu/FFmpeg).
+而对opus的rtmp扩展目前还未有广泛共识，作者在与相关人士讨论后，协商定义其codec id为**13**，目前已经实现了对FFmpeg(基于最新版本)的修改，添加了对[h265/opus的rtmp扩展](https://gitee.com/xia-chu/FFmpeg).
 
 ## 服务器实现
 ZLMediaKit已经实现了rtsp/rtmp/mp4对h265/opus的支持, 其中对opus的支持预计很快就能发布，届时欢迎各位测试使用。
