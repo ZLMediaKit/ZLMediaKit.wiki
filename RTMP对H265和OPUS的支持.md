@@ -9,6 +9,6 @@ rtmp通过codec id来判断编码格式，同时通过message type来区分数�
 而对opus的rtmp扩展目前还未有广泛共识，作者在与相关人士讨论后，协商定义其codec id为**13**，目前已经实现了对FFmpeg(基于最新版本)的修改，添加了对[h265/opus的rtmp扩展](https://gitee.com/xia-chu/FFmpeg).
 
 ## 服务器实现
-ZLMediaKit已经实现了rtsp/rtmp/mp4对h265/opus的支持, 其中对opus的支持预计很快就能发布，届时欢迎各位测试使用。
+ZLMediaKit已经实现了rtsp/rtmp/mp4对h265/opus的支持, 欢迎各位测试使用。
 
 
