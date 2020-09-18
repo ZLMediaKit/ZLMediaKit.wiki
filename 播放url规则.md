@@ -68,8 +68,10 @@ ZLMediaKit的点播一般通过mp4文件来实现，推荐大家使用http mp4�
     - `rtsp://somedomain.com/record/0.mp4`
     - `rtmp://somedomain.com/record/0.mp4`
     - `http://somedomain.com/record/0.mp4`(这里是通用的http文件点播，服务器不用解复用文件)
-    - `http://somedomain.com/record/0.mp4.flv`（这里是http-flv点播，不是http点播，服务器需要解复用文件）
+    - `http://somedomain.com/record/0.mp4.flv`（这里是http-flv直播，不是http点播，服务器需要解复用文件）
     - `ws://somedomain.com/record/0.mp4.flv`
+    - `http://somedomain.com/record/0.mp4.live.ts`（这里是http-ts直播，不是http点播，服务器需要解复用文件）
+    - `ws://somedomain.com/record/0.mp4.live.ts`
 - 如果开启了虚拟主机，那么点播文件需要放置在 `www/somedomain.com/record/0.mp4`。
 
 ## 5、url参数
