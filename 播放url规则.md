@@ -58,6 +58,17 @@ rtmp类型的流媒体源也支持`http-flv`、`websocket`直播，对应的url�
   - `ws://127.0.0.1/live/0.live.ts?vhost=somedomain.com`
   - `wss://127.0.0.1/live/0.live.ts?vhost=somedomain.com`
 
+
+- HTTP-fMP4/WS-fMP4(后缀为.live.mp4,目的是为了解决与mp4点播的冲突)
+  - `http://somedomain.com/live/0.live.mp4`
+  - `https://somedomain.com/live/0.live.mp4`
+  - `http://127.0.0.1/live/0.live.mp4?vhost=somedomain.com`
+  - `https://127.0.0.1/live/0.live.mp4?vhost=somedomain.com`
+  - `ws://somedomain.com/live/0.live.mp4`
+  - `wss://somedomain.com/live/0.live.mp4`
+  - `ws://127.0.0.1/live/0.live.mp4?vhost=somedomain.com`
+  - `wss://127.0.0.1/live/0.live.mp4?vhost=somedomain.com`
+
 一般而言，上述url在ZLMediaKit都有效，因为ZLMediaKit默认转换流媒体源。
 
 ## 4、点播url
@@ -72,6 +83,8 @@ ZLMediaKit的点播一般通过mp4文件来实现，推荐大家使用http mp4�
     - `ws://somedomain.com/record/0.mp4.flv`
     - `http://somedomain.com/record/0.mp4.live.ts`（这里是http-ts直播，不是http点播，服务器需要解复用文件）
     - `ws://somedomain.com/record/0.mp4.live.ts`
+    - `http://somedomain.com/record/0.mp4.live.mp4`（这里是http-fmp4直播，不是http点播，服务器需要解复用文件）
+    - `ws://somedomain.com/record/0.mp4.live.mp4`
 - 如果开启了虚拟主机，那么点播文件需要放置在 `www/somedomain.com/record/0.mp4`。
 
 ## 5、url参数
