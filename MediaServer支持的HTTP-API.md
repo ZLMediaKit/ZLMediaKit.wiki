@@ -570,6 +570,8 @@ typedef enum {
     |  src_url   |    Y     |    FFmpeg拉流地址,支持任意协议或格式(只要FFmpeg支持即可)     |
     |  dst_url   |    Y     | FFmpeg rtmp推流地址，一般都是推给自己，例如rtmp://127.0.0.1/live/stream_form_ffmpeg |
     | timeout_ms |    Y     |                    FFmpeg推流成功超时时间                    |
+    | enable_hls |    Y     | 是否开启hls录制 |
+    | enable_mp4 |    Y     |                    是否开启mp4录制                   |
 
   - 响应：
 
