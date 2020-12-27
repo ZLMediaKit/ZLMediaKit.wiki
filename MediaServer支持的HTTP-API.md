@@ -967,10 +967,11 @@ typedef enum {
     | vhost |    Y     | 虚拟主机，例如__defaultVhost__ |
     | app |    Y     | 应用名，例如 live |
     | stream |    Y     | 流id，例如 test |
-    | ssrc |    Y     | 推流的rtp的ssrc |
+    | ssrc |    Y     | 推流的rtp的ssrc,指定不同的ssrc可以同时推流到多个服务器 |
     | dst_url |    Y     | 目标ip或域名 |
     | dst_port |    Y     | 目标端口 |
     | is_udp |    Y     | 是否为udp模式,否则为tcp模式 |
+    | src_port |    N     | 使用的本机端口，为0或不传时默认为随机端口 |
     
 
 
@@ -995,6 +996,8 @@ typedef enum {
     | vhost |    Y     | 虚拟主机，例如__defaultVhost__ |
     | app |    Y     | 应用名，例如 live |
     | stream |    Y     | 流id，例如 test |
+    | ssrc |    N     | 根据ssrc关停某路rtp推流，置空时关闭所有流 |
+    
    
   
   - 响应：
