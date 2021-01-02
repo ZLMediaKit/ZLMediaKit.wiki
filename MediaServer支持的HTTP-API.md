@@ -289,6 +289,7 @@ typedef enum {
     | schema |    N     |                  筛选协议，例如 rtsp或rtmp                   |
     | vhost  |    N     |             筛选虚拟主机，例如`__defaultVhost__`             |
     |  app   |    N     |                    筛选应用名，例如 live                     |
+    | stream |    N     |                    筛选流id，例如 test                     |
 
   - 响应：
 
