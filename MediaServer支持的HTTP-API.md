@@ -575,6 +575,7 @@ typedef enum {
     | timeout_ms |    Y     |                    FFmpeg推流成功超时时间                    |
     | enable_hls |    Y     | 是否开启hls录制 |
     | enable_mp4 |    Y     |                    是否开启mp4录制                   |
+    | ffmpeg_cmd_key |    N     |                    FFmpeg命令参数模板，置空则采用配置项:ffmpeg.cmd                  |
 
   - 响应：
 
