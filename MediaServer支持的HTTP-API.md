@@ -789,6 +789,8 @@ typedef enum {
     |       app       |    Y     |                      应用名，例如 live                       | string |
     |     stream      |    Y     |                        流id，例如 obs                        | string |
     | customized_path |    N     |                         录像保存目录                         | string |
+    | max_second      |    N     |                    mp4录像切片时间大小,单位秒，置0则采用配置项      | int |
+
 
 
   - 响应：
