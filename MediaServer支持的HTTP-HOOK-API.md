@@ -697,6 +697,7 @@ on_server_started=https://127.0.0.1/index/hook/on_server_started
     User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36
     
     {
+        "regist" : true,
         "aliveSecond": 0, #存活时间，单位秒
         "app": "live", # 应用名
         "bytesSpeed": 0, #数据产生速度，单位byte/s
