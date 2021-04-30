@@ -519,6 +519,7 @@ typedef enum {
     | enable_hls  |    N     |                          是否转hls                           |
     | enable_mp4  |    N     |                         是否mp4录制                          |
     |  rtp_type   |    N     |        rtsp拉流时，拉流方式，0：tcp，1：udp，2：组播         |
+    | timeout_sec |    N     |        拉流超时时间，单位秒，float类型                       |
 
   - 响应：
 
