@@ -20,7 +20,7 @@ cmake version 3.20.5
     $ echo "/usr/local/lib64/" >> /etc/ld.so.conf
     $ echo "/usr/local/openssl/lib" >> /etc/ld.so.conf
     $ ldconfig
-    $ ln -s /usr/local/openssl/bin/openssl  /usr/local/bin/openssl
+    $ ln -s /usr/local/openssl/bin/openssl  /usr/local/bin/openssl # 替换系统openssl，非必须
     $ openssl version -a
     ```
 
