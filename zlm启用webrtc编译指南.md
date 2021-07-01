@@ -79,4 +79,5 @@ cmake version 3.20.5
     cd /usr/local/openssl/lib
     cp -r ./* /usr/lib64/
     ```
-
+- ubuntu编译
+  可以参考网友大神自制[这里](https://blog.csdn.net/haysonzeng/article/details/116754065)
