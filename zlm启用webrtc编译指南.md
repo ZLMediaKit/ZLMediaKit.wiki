@@ -54,11 +54,22 @@ cmake version 3.20.5
     $ cd build
     $ cmake .. -DENABLE_WEBRTC=true  -DOPENSSL_ROOT_DIR=/usr/local/openssl  -DOPENSSL_LIBRARIES=/usr/local/openssl/lib
     $ cmake --build . --target MediaServer
-    ```
     
-
-    ![image-20210701144023907](/Users/monktan/Desktop/Documents/Typora Notes/images/zlm rtc/00.png)
-
+    # 最终输出
+    [ 96%] Built target test_rtcp_fci
+    [ 96%] Building CXX object tests/CMakeFiles/test_rtp.dir/test_rtp.cpp.o
+    [ 97%] Linking CXX executable ../../release/linux/Debug/test_rtp
+    [ 97%] Built target test_rtp
+    [ 97%] Building CXX object tests/CMakeFiles/test_wsServer.dir/test_wsServer.cpp.o
+    [ 97%] Linking CXX executable ../../release/linux/Debug/test_wsServer
+    [ 97%] Built target test_wsServer
+    [ 97%] Building CXX object tests/CMakeFiles/test_server.dir/test_server.cpp.o
+    [ 97%] Linking CXX executable ../../release/linux/Debug/test_server
+    [ 97%] Built target test_server
+    [ 98%] Built target jsoncpp
+    [ 98%] Linking CXX executable ../../release/linux/Debug/MediaServer
+    [100%] Built target MediaServer
+    ```
 
 ## 问题解决
 
