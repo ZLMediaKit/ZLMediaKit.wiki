@@ -1,7 +1,7 @@
 ## 1、url的组成部分
 以`rtsp://somedomain.com:554/live/0?token=abcdefg&field=value`为例,该url分为以下几个部分：
 - `协议(scheam)` : rtsp协议,默认端口554
-- `拟主机(vhost)` : somedomain.com,该字段既可以是域名也可以是ip，如果是ip则对应的虚拟主机为`__defaultVhost__`
+- `虚拟主机(vhost)` : somedomain.com,该字段既可以是域名也可以是ip，如果是ip则对应的虚拟主机为`__defaultVhost__`
 - `服务端口号(port)` : 554,如果不指定端口号，则使用协议默认端口号
 - `应用名(app)` : live
 - `流ID(streamid)` : 0
