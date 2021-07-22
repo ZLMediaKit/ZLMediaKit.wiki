@@ -17,9 +17,13 @@
 - `流ID(streamid) `
 
 `RtspMediaSource`支持 rtsp播放、rtsp推流、webrtc播放、webrtc推流。
+
 `RtmpMediaSource`支持 rtmp推流/播放、http-flv播放、ws-flv播放。
+
 `HlsMediaSource`支持 hls播放。
+
 `TSMediaSource` 支持 http-ts播放、ws-ts播放。
+
 `FMP4MediaSource` 支持 http-fmp4播放、ws-fmp4播放。
 
 
