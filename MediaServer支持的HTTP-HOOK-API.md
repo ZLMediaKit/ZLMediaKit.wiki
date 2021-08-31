@@ -19,6 +19,7 @@ on_stream_changed=https://127.0.0.1/index/hook/on_stream_changed
 on_stream_none_reader=https://127.0.0.1/index/hook/on_stream_none_reader
 on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
 on_server_started=https://127.0.0.1/index/hook/on_server_started
+on_server_keepalive=https://127.0.0.1/index/hook/on_server_keepalive
 ```
 
 如果是鉴权事件，且访问IP是`127.0.0.1`或者鉴权url参数与`admin_params`一致，那么会直接鉴权成功(不会触发鉴权web hook)。
@@ -1014,3 +1015,47 @@ on_server_started=https://127.0.0.1/index/hook/on_server_started
      "msg" : "success
   }
   ```
+
+### 16、on_server_keepalive
+
+- 解释:
+
+    服务器定时上报时间，上报间隔可配置，默认10s上报一次
+
+- 触发请求
+
+    ```http
+    POST /index/hook/on_stream_not_found HTTP/1.1
+    Accept: */*
+    Accept-Language: zh-CN,zh;q=0.8
+    Connection: keep-alive
+    Content-Length: 189
+    Content-Type: application/json
+    Host: 127.0.0.1
+    Tools: ZLMediaKit
+    User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36
+    
+    {
+       "data" : {
+          "Buffer" : 12,
+          "BufferLikeString" : 0,
+          "BufferList" : 0,
+          "BufferRaw" : 12,
+          "Frame" : 0,
+          "FrameImp" : 0,
+          "MediaSource" : 0,
+          "MultiMediaSourceMuxer" : 0,
+          "RtmpPacket" : 0,
+          "RtpPacket" : 0,
+          "Socket" : 108,
+          "TcpClient" : 0,
+          "TcpServer" : 96,
+          "TcpSession" : 0,
+          "UdpServer" : 12,
+          "UdpSession" : 0
+       },
+       "mediaServerId" : "192.168.255.10"
+    }
+    ```
+
+    

@@ -9,7 +9,7 @@
 
 MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些接口全部支持GET/POST方式，
 
-```
+```ini
       "/index/api/addFFmpegSource",
       "/index/api/addStreamProxy",
       "/index/api/close_stream",
@@ -39,7 +39,9 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
       "/index/api/listRtpServer",
       "/index/api/startSendRtp",
       "/index/api/stopSendRtp",
-      "/index/api/getStatistic"
+      "/index/api/getStatistic",
+      "/index/api/addStreamPusherProxy",
+      "/index/api/delStreamPusherProxy"
 ```
 
 其中POST方式，参数既可以使用urlencoded方式也可以使用json方式。
@@ -88,6 +90,76 @@ typedef enum {
 - `code == 0`时代表完全成功，如果有数据返回，一般提供`data`字段返回数据。
 
 ## API详解
+
+### 0、`/index/api/getApiList`
+
+- 功能：获取API列表
+
+- 范例：[http://127.0.0.1/index/api/getApiList](http://127.0.0.1/index/api/getApiList)
+
+- 参数：无
+
+- 响应：
+
+    ```json
+    {
+        "code": 0,
+        "data": [
+            "/index/",
+            "/index/api/addFFmpegSource",
+            "/index/api/addStreamProxy",
+            "/index/api/addStreamPusherProxy",
+            "/index/api/closeRtpServer",
+            "/index/api/close_stream",
+            "/index/api/delFFmpegSource",
+            "/index/api/delStreamProxy",
+            "/index/api/delStreamPusherProxy",
+            "/index/api/downloadBin",
+            "/index/api/getAllSession",
+            "/index/api/getApiList",
+            "/index/api/getMediaInfo",
+            "/index/api/getMediaList",
+            "/index/api/getMp4RecordFile",
+            "/index/api/getRtpInfo",
+            "/index/api/getServerConfig",
+            "/index/api/getSnap",
+            "/index/api/getStatistic",
+            "/index/api/getThreadsLoad",
+            "/index/api/getWorkThreadsLoad",
+            "/index/api/isMediaOnline",
+            "/index/api/isRecording",
+            "/index/api/kick_session",
+            "/index/api/kick_sessions",
+            "/index/api/listRtpServer",
+            "/index/api/openRtpServer",
+            "/index/api/pauseRtpCheck",
+            "/index/api/restartServer",
+            "/index/api/resumeRtpCheck",
+            "/index/api/setServerConfig",
+            "/index/api/startRecord",
+            "/index/api/startSendRtp",
+            "/index/api/stopRecord",
+            "/index/api/stopSendRtp",
+            "/index/api/webrtc",
+            "/index/hook/on_flow_report",
+            "/index/hook/on_http_access",
+            "/index/hook/on_play",
+            "/index/hook/on_publish",
+            "/index/hook/on_record_hls",
+            "/index/hook/on_record_mp4",
+            "/index/hook/on_rtsp_auth",
+            "/index/hook/on_rtsp_realm",
+            "/index/hook/on_server_started",
+            "/index/hook/on_shell_login",
+            "/index/hook/on_stream_changed",
+            "/index/hook/on_stream_none_reader",
+            "/index/hook/on_stream_not_found",
+            "/index/hook/on_stream_not_found_ffmpeg"
+        ]
+    }
+    ```
+
+    
 
 ### 1、`/index/api/getThreadsLoad`
 
@@ -1007,8 +1079,8 @@ typedef enum {
     | stream |    Y     | 流id，例如 test |
     | ssrc |    N     | 根据ssrc关停某路rtp推流，置空时关闭所有流 |
     
-   
-  
+
+
   - 响应：
 
     ```json
@@ -1027,8 +1099,8 @@ typedef enum {
     |  参数  | 是否必选 |                             释意                             |
     | :----: | :------: | :----------------------------------------------------------: |
     | secret |    Y     | api操作密钥(配置文件配置)，如果操作ip是127.0.0.1，则不需要此参数 |
-   
-  
+
+
   - 响应：
 
     ```json
@@ -1050,3 +1122,61 @@ typedef enum {
     }
     }
     ```
+
+### 30、`/index/api/addStreamPusherProxy`
+
+  - 功能：动态添加rtsp/rtmp/hls拉流代理(只支持H264/H265/aac/G711负载)
+
+  - 范例：[http://127.0.0.1/index/api/addStreamPusherProxy?vhost=`__defaultVhost__`&app=proxy&stream=test&dst_url=rtmp://127.0.0.1/live/test2](http://127.0.0.1/index/api/addStreamProxy?vhost=`__defaultVhost__`&app=proxy&stream=test&dst_url=rtmp://127.0.0.1/live/test2)
+
+  - 参数：
+
+    |    参数     | 是否必选 |                             释意                             |
+    | :---------: | :------: | :----------------------------------------------------------: |
+    |   secret    |    Y     | api操作密钥(配置文件配置)，如果操作ip是127.0.0.1，则不需要此参数 |
+    |    vhost    |    Y     |          添加的流的虚拟主机，例如`__defaultVhost__`          |
+    |   schema    |    Y     |                    协议，例如 rtsp或rtmp                     |
+    |     app     |    Y     |                  添加的流的应用名，例如live                  |
+    |   stream    |    Y     |                        需要转推的流id                        |
+    |   dst_url   |    Y     |              目标转推url，带参数需要自行url转义              |
+    | retry_count |    N     |                转推失败重试次数，默认无限重试                |
+    |  rtp_type   |    N     |        rtsp拉流时，拉流方式，0：tcp，1：udp，2：组播         |
+    | timeout_sec |    N     |               拉流超时时间，单位秒，float类型                |
+
+  - 响应：
+
+    ```json
+    {
+       "code" : 0,
+       "data" : {
+          "key" : "rtmp/__defaultVhost__/proxy/test/4AB43C9EABEB76AB443BB8260C8B2D12"  # 流的唯一标识
+       }
+    }
+    ```
+
+
+
+### 31、`/index/api/delStreamPusherProxy(流注册成功后，也可以使用close_streams接口替代)`
+
+  - 功能：关闭拉流代理
+
+  - 范例：[http://127.0.0.1/index/api/delStreamPusherProxy?key=rtmp/__defaultVhost__/proxy/test/4AB43C9EABEB76AB443BB8260C8B2D12](http://127.0.0.1/index/api/delStreamPusherProxy?key=rtmp/__defaultVhost__/proxy/test/4AB43C9EABEB76AB443BB8260C8B2D12)
+
+  - 参数：
+
+    |  参数  | 是否必选 |                             释意                             |
+    | :----: | :------: | :----------------------------------------------------------: |
+    | secret |    Y     | api操作密钥(配置文件配置)，如果操作ip是127.0.0.1，则不需要此参数 |
+    |  key   |    Y     |              addStreamPusherProxy接口返回的key               |
+
+  - 响应：
+
+    ```json
+    {
+       "code" : 0,
+       "data" : {
+          "flag" : true # 成功与否
+       }
+    }
+    ```
+
