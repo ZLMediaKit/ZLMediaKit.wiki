@@ -1125,7 +1125,7 @@ typedef enum {
 
 ### 30、`/index/api/addStreamPusherProxy`
 
-  - 功能：动态添加rtsp/rtmp/hls拉流代理(只支持H264/H265/aac/G711负载)
+  - 功能：添加rtsp/rtmp主动推流(把本服务器的直播流推送到其他服务器去)
 
   - 范例：[http://127.0.0.1/index/api/addStreamPusherProxy?vhost=`__defaultVhost__`&app=proxy&stream=test&dst_url=rtmp://127.0.0.1/live/test2](http://127.0.0.1/index/api/addStreamProxy?vhost=`__defaultVhost__`&app=proxy&stream=test&dst_url=rtmp://127.0.0.1/live/test2)
 
@@ -1156,9 +1156,9 @@ typedef enum {
 
 
 
-### 31、`/index/api/delStreamPusherProxy(流注册成功后，也可以使用close_streams接口替代)`
+### 31、`/index/api/delStreamPusherProxy(可以使用close_streams接口关闭源直播流也可以停止推流)`
 
-  - 功能：关闭拉流代理
+  - 功能：关闭推流
 
   - 范例：[http://127.0.0.1/index/api/delStreamPusherProxy?key=rtmp/__defaultVhost__/proxy/test/4AB43C9EABEB76AB443BB8260C8B2D12](http://127.0.0.1/index/api/delStreamPusherProxy?key=rtmp/__defaultVhost__/proxy/test/4AB43C9EABEB76AB443BB8260C8B2D12)
 
