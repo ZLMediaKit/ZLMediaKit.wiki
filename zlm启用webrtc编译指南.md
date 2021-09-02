@@ -86,3 +86,7 @@ cmake version 3.20.5
 - windows编译
 
   可以参考网友大神自制[这里](https://blog.csdn.net/byna11sina11/article/details/119786889)
+
+  还有[这里](https://github.com/ZLMediaKit/ZLMediaKit/issues/1081#issuecomment-910141630)
+
+
