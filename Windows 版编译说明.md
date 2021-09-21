@@ -78,10 +78,6 @@
 
 从开始菜单中打开 vs2015/2017/2019 的开发者命令行模式, 默认未找到基于 `powershell` 的 x64 位版本, 可先使用 `cmd` 版本, 然后执行 `powershell` 切换到 `powershell`.
 
-1. 编译依赖:
-   ```powershell
-   C:\work\develop\vcpkg\vcpkg.exe install --triplet=x64-windows-static openssl libsrtp
-   ```
 1. 编译 ZLMediaKit
    ```powershell
    mkdir build
