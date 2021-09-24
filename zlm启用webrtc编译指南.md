@@ -9,7 +9,7 @@ cmake version 3.20.5
 
 ## 依赖准备
 
-- openssl 安装
+- openssl 安装 (openssl版本要求1.1以上)
 
     ```shell
     $ wget https://www.openssl.org/source/openssl-1.1.1k.tar.gz
