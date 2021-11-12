@@ -1,3 +1,7 @@
+## 我们为什么要看wiki？
+
+ **越强的人看的wiki越多，比你强的人都把wiki看完了，你凭什么不看? 做事切忌囫囵吞枣，不要太浮躁，否则事倍功半。**
+
 ### 测试文档
  - [性能测试](https://github.com/zlmediakit/ZLMediaKit/wiki/Benchmark) 
  - [rtsp性能测试](https://github.com/xiongziliang/ZLMediaKit/wiki/RTSP%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96)
