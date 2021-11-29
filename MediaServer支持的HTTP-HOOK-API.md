@@ -1025,7 +1025,7 @@ on_server_keepalive=https://127.0.0.1/index/hook/on_server_keepalive
 - 触发请求
 
     ```http
-    POST /index/hook/on_stream_not_found HTTP/1.1
+    POST /index/hook/on_server_keepalive HTTP/1.1
     Accept: */*
     Accept-Language: zh-CN,zh;q=0.8
     Connection: keep-alive
