@@ -88,7 +88,8 @@ rembBitRate=1000000
 
 ## 测试
 
-最新的zlmediakit源码自带有效的ssl证书`default.pem`,对应的域名是`default.zlmediakit.com`,该域名解析到的ip为`127.0.0.1`,用户在浏览器中打开 [https://default.zlmediakit.com/webrtc/](https://default.zlmediakit.com/webrtc/)即可开始测试。请先推流后，再测试播放。
+最新的zlmediakit源码自带有效的ssl证书`default.pem`,对应的域名是`default.zlmediakit.com`,该域名解析到的ip为`127.0.0.1`,用户在浏览器中打开 [https://default.zlmediakit.com/webrtc/](https://default.zlmediakit.com/webrtc/)即可开始测试。请先推流后，再测试播放。如果webrtc无法播放，
+请参考此[issue](https://github.com/ZLMediaKit/ZLMediaKit/issues/1277)
 
 ## 问题解决
 
