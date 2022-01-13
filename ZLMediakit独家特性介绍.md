@@ -49,8 +49,8 @@
   [hook]
   #是否启用hook事件，启用后，推拉流都将进行鉴权
   enable=1
-  #无人观看流事件，通过该事件，可以选择是否关闭无人观看的流。配合general.streamNoneReaderDelayMS选项一起使用
-  on_stream_none_reader=https://127.0.0.1/index/hook/on_stream_not_found
+  #播放时，未找到流事件，通过配合hook.on_stream_none_reader事件可以完成按需拉流
+  on_stream_not_found=https://127.0.0.1/index/hook/on_stream_not_found
   ```
 
   > 提示: hook介绍[地址](https://github.com/zlmediakit/ZLMediaKit/wiki/MediaServer%E6%94%AF%E6%8C%81%E7%9A%84HTTP-HOOK-API#14on_stream_not_found)
