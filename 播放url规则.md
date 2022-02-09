@@ -43,14 +43,16 @@
 - `rtmps://127.0.0.1/live/0?vhost=somedomain.com`
 
 rtmp类型的流媒体源也支持`http-flv`、`websocket`直播，对应的url如下：
-- `http://somedomain.com/live/0.flv`
-- `https://somedomain.com/live/0.flv`
-- `http://127.0.0.1/live/0.flv?vhost=somedomain.com`
-- `https://127.0.0.1/live/0.flv?vhost=somedomain.com`
-- `ws://somedomain.com/live/0.flv`
-- `wss://somedomain.com/live/0.flv`
-- `ws://127.0.0.1/live/0.flv?vhost=somedomain.com`
-- `wss://127.0.0.1/live/0.flv?vhost=somedomain.com`
+
+**注意: 老代码flv直播后缀为.flv,新代码才改成了.live.flv**
+- `http://somedomain.com/live/0.live.flv`
+- `https://somedomain.com/live/0.live.flv`
+- `http://127.0.0.1/live/0.live.flv?vhost=somedomain.com`
+- `https://127.0.0.1/live/0.live.flv?vhost=somedomain.com`
+- `ws://somedomain.com/live/0.live.flv`
+- `wss://somedomain.com/live/0.live.flv`
+- `ws://127.0.0.1/live/0.live.flv?vhost=somedomain.com`
+- `wss://127.0.0.1/live/0.live.flv?vhost=somedomain.com`
 
 当然，ZLMediaKit一般会把rtsp、rtmp流媒体源互相转换，也会转换成hls/http-ts/ws-ts/http-fmp4/ws-fmp4，播放的url如下：
 - HLS
@@ -90,8 +92,8 @@ ZLMediaKit的点播一般通过mp4文件来实现，推荐大家使用http mp4�
     - `rtsp://somedomain.com/record/0.mp4`
     - `rtmp://somedomain.com/record/0.mp4`
     - `http://somedomain.com/record/0.mp4`(这里是通用的http文件点播，服务器不用解复用文件)
-    - `http://somedomain.com/record/0.mp4.flv`（这里是http-flv直播，不是http点播，服务器需要解复用文件）
-    - `ws://somedomain.com/record/0.mp4.flv`
+    - `http://somedomain.com/record/0.mp4.live.flv`（这里是http-flv直播，不是http点播，服务器需要解复用文件）
+    - `ws://somedomain.com/record/0.mp4.live.flv`
     - `http://somedomain.com/record/0.mp4.live.ts`（这里是http-ts直播，不是http点播，服务器需要解复用文件）
     - `ws://somedomain.com/record/0.mp4.live.ts`
     - `http://somedomain.com/record/0.mp4.live.mp4`（这里是http-fmp4直播，不是http点播，服务器需要解复用文件）
