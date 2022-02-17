@@ -170,3 +170,14 @@
   以上3个特性都同时具备的，目前在开源界唯zlmediakit一家。
 
   > 提示: 关于怎么解决webrtc单端口连接迁移和多线程连接迁移时线程安全问题的请观看该[视频](https://mp.weixin.qq.com/s?t=pages/video_detail_new&scene=23&vid=wxv_2170272938552328197&__biz=MzkzNjI5ODIyMg==&mid=2247483673&idx=1&sn=14bc138d91292a1c256c138c822d9c40&vidsn=#wechat_redirect)
+
+
+## 7、HLS播放的长链接化
+ zlmediakit通过cookie追踪技术实现hls短连接的长链接化，依赖该特性，zlm的hls服务器具备了以下独家特性：
+- HLS播放鉴权，并且播放途中无须再鉴权。
+- HLS播放流量统计，可以统计播放器播放途中所有短连接消耗流量总数。
+- HLS按需拉流，可以先播放zlmediakit的HLS链接，zlmediakit再去溯源拉流代理。
+- HLS无人观看时自动停止溯源拉流代理或掐断上游推流。
+
+另外，zlmediakit的hls服务器性能已优化至极致(通过共享ts mmap和内存m3u8实现)，单进程可以承载10W级别hls播放器，100Gb/s级别带宽。
+
