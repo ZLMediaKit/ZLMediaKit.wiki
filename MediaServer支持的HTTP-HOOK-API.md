@@ -348,22 +348,21 @@ on_server_keepalive=https://127.0.0.1/index/hook/on_server_keepalive
   
 - 回复参数详解：
 
-     |     参数名     | 参数类型 |          参数解释           | 必须参数 |
-  | :------------: | :------: | :-------------------------: | :------: |
-  |     `code`     |  `int`   |   错误代码，0代表允许推流   |    Y     |
-  |     `msg`      | `string` |   不允许推流时的错误提示    |    Y     |
-  |  `enable_hls`  |  `bool`  |      是否转换成hls协议      |    N     |
-  |  `enable_mp4`  |  `bool`  |       是否允许mp4录制       |    N     |
-  | `enable_rtsp`  |  `bool`  |       是否转rtsp协议        |    N     |
-  | `enable_rtmp`  |  `bool`  |     是否转rtmp/flv协议      |    N     |
-  |  `enable_ts`   |  `bool`  |   是否转http-ts/ws-ts协议   |    N     |
-  | `enable_fmp4`  |  `bool`  | 是否转http-fmp4/ws-fmp4协议 |    N     |
-  | `enable_audio` |  `bool`  |    转协议时是否开启音频     |    N     |
-
-
-
-
-  
+     |      参数名      | 参数类型 |              参数解释               | 必须参数 |
+  | :--------------: | :------: | :---------------------------------: | :------: |
+  |      `code`      |  `int`   |       错误代码，0代表允许推流       |    Y     |
+  |      `msg`       | `string` |       不允许推流时的错误提示        |    Y     |
+  |   `enable_hls`   |  `bool`  |          是否转换成hls协议          |    N     |
+  |   `enable_mp4`   |  `bool`  |           是否允许mp4录制           |    N     |
+  |  `enable_rtsp`   |  `bool`  |           是否转rtsp协议            |    N     |
+  |  `enable_rtmp`   |  `bool`  |         是否转rtmp/flv协议          |    N     |
+  |   `enable_ts`    |  `bool`  |       是否转http-ts/ws-ts协议       |    N     |
+  |  `enable_fmp4`   |  `bool`  |     是否转http-fmp4/ws-fmp4协议     |    N     |
+  |  `enable_audio`  |  `bool`  |        转协议时是否开启音频         |    N     |
+  | `add_mute_audio` |  `bool`  | 转协议时，无音频是否添加静音aac音频 |    N     |
+  | `mp4_save_path`  | `string` | mp4录制文件保存根目录，置空使用默认 |    N     |
+  | `mp4_max_second` |  `int`   |       mp4录制切片大小，单位秒       |    N     |
+  | `hls_save_path`  | `string` | hls文件保存保存根目录，置空使用默认 |    N     |
   
   
 
