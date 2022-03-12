@@ -348,12 +348,21 @@ on_server_keepalive=https://127.0.0.1/index/hook/on_server_keepalive
   
 - 回复参数详解：
 
-     |   参数名    | 参数类型 |        参数解释         |
-  | :---------: | :------: | :---------------------: |
-  |   `code`    |  `int`   | 错误代码，0代表允许推流 |
-  |    `msg`    | `string` | 不允许推流时的错误提示  |
-  | `enableHls` |  `bool`  |    是否转换成hls协议    |
-  | `enableMP4` |  `bool`  |     是否允许mp4录制     |
+     |     参数名     | 参数类型 |          参数解释           | 必须参数 |
+  | :------------: | :------: | :-------------------------: | :------: |
+  |     `code`     |  `int`   |   错误代码，0代表允许推流   |    Y     |
+  |     `msg`      | `string` |   不允许推流时的错误提示    |    Y     |
+  |  `enable_hls`  |  `bool`  |      是否转换成hls协议      |    N     |
+  |  `enable_mp4`  |  `bool`  |       是否允许mp4录制       |    N     |
+  | `enable_rtsp`  |  `bool`  |       是否转rtsp协议        |    N     |
+  | `enable_rtmp`  |  `bool`  |     是否转rtmp/flv协议      |    N     |
+  |  `enable_ts`   |  `bool`  |   是否转http-ts/ws-ts协议   |    N     |
+  | `enable_fmp4`  |  `bool`  | 是否转http-fmp4/ws-fmp4协议 |    N     |
+  | `enable_audio` |  `bool`  |    转协议时是否开启音频     |    N     |
+
+
+
+
   
   
   
