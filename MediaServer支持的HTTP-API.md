@@ -1061,6 +1061,10 @@ typedef enum {
     | dst_port |    Y     | 目标端口 |
     | is_udp |    Y     | 是否为udp模式,否则为tcp模式 |
     | src_port |    N     | 使用的本机端口，为0或不传时默认为随机端口 |
+    | pt |    N     | 发送时，rtp的pt（uint8_t）,不传时默认为96 |
+    | use_ps |    N     | 发送时，rtp的负载类型。为1时，负载为ps；为0时，为es；不传时默认为1 |
+    | only_audio |    N     | 当use_ps 为0时，有效。为1时，发送音频；为0时，发送视频；不传时默认为0 |
+
     
 
 
