@@ -54,7 +54,7 @@ index c2d4613f..99ce5c84 100644
 ffmpeg -stream_loop -1 -re -i ~/Downloads/source.200kbps.768x320.flv -acodec copy -vcodec copy -f flv  rtmp://ip:port/live/test
 ```
 
-# 二、rtmp拉流性能测试(一万路)
+# 二、rtmp拉流性能测试(1万路)
 
 - 拉流命令：
 ```bash
