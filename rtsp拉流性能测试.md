@@ -90,7 +90,7 @@ ulimit -n 102400
 ./test_bench_pull -c 40000 -i rtsp://127.0.0.1/live/test
 ```
 
-- 发现启动太快，有些播放器掉线(只剩32244个)：
+- 发现由于随机端口不够，有些播放器掉线(只剩32244个)：
 ![图片](https://user-images.githubusercontent.com/11495632/169060039-9bfddd5c-62d3-4ddf-8c20-176e7ab4c8b0.png)
 
 
