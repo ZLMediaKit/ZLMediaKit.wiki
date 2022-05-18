@@ -78,7 +78,7 @@ ulimit -n 102400
 ![图片](https://user-images.githubusercontent.com/11495632/169046147-39376f04-471b-4de2-a345-0e41982a612b.png)
 
 
-# 二、rtmp拉流性能测试(3万路)
+# 三、rtmp拉流性能测试(3万路)
 
 - 拉流命令：
 ```bash
