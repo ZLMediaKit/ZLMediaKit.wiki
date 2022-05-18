@@ -60,7 +60,7 @@ ffmpeg -stream_loop -1 -re -i ~/Downloads/source.200kbps.768x320.flv -acodec cop
 ```bash
 #加大文件描述符个数
 ulimit -n 102400
-#启动1万个rtsp拉流
+#启动2万个rtsp拉流
 ./test_bench_pull -c 20000 -i rtsp://127.0.0.1/live/test
 ```
 
@@ -78,6 +78,34 @@ ulimit -n 102400
 
 ![图片](https://user-images.githubusercontent.com/11495632/169055992-16e0c2a6-58db-4683-912a-6e7f94783350.png)
 
+
+
+# 三、rtsp拉流性能测试(4万路)
+
+- 拉流命令：
+```bash
+#加大文件描述符个数
+ulimit -n 102400
+#启动4万个rtsp拉流
+./test_bench_pull -c 40000 -i rtsp://127.0.0.1/live/test
+```
+
+- 发现启动太快，有些播放器掉线(只剩32244个)：
+![图片](https://user-images.githubusercontent.com/11495632/169060039-9bfddd5c-62d3-4ddf-8c20-176e7ab4c8b0.png)
+
+
+- top信息：
+
+![图片](https://user-images.githubusercontent.com/11495632/169059095-d15b9645-e80e-40ba-a607-31896b90db0c.png)
+
+
+- perf top信息：
+
+![图片](https://user-images.githubusercontent.com/11495632/169059190-f4bcae26-c037-49c5-a4c0-002f4d96847f.png)
+
+- nload信息(平均7.78Gb/s)：
+
+![图片](https://user-images.githubusercontent.com/11495632/169059778-2c525923-75e5-4935-b489-817249941c6a.png)
 
 
 
