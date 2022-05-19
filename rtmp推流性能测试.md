@@ -74,7 +74,7 @@ ulimit -n 102400
 ![图片](https://user-images.githubusercontent.com/11495632/169198018-1a823b57-4e9f-4331-950d-329178c40de8.png)
 
 
-- nload信息(平均5Gb/s)：
+- nload信息(平均2.16Gb/s)：
 
 ![图片](https://user-images.githubusercontent.com/11495632/169198085-5c4278f1-c4dc-421a-992c-aac94d090479.png)
 
