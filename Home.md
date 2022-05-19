@@ -1,6 +1,5 @@
 ### 测试文档
- - [性能测试](https://github.com/zlmediakit/ZLMediaKit/wiki/Benchmark) 
- - [rtsp性能测试](https://github.com/xiongziliang/ZLMediaKit/wiki/RTSP%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96)
+ - [性能测试](https://github.com/ZLMediaKit/ZLMediaKit/wiki/%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95) 
  - [延时测试](https://github.com/zlmediakit/ZLMediaKit/wiki/%E5%BB%B6%E6%97%B6%E6%B5%8B%E8%AF%95) 
  - [在线测试](https://github.com/xiongziliang/ZLMediaKit/wiki/%E5%9C%A8%E7%BA%BF%E6%B5%8B%E8%AF%95)
  - [怎么测试延时](https://github.com/xiongziliang/ZLMediaKit/wiki/%E6%80%8E%E4%B9%88%E6%B5%8B%E8%AF%95ZLMediaKit%E7%9A%84%E5%BB%B6%E6%97%B6%EF%BC%9F)
