@@ -108,5 +108,11 @@ rembBitRate=1000000
   可以参考网友大神自制[这里](https://blog.csdn.net/byna11sina11/article/details/119786889)
 
   还有[这里](https://github.com/ZLMediaKit/ZLMediaKit/issues/1081#issuecomment-910141630)
+## Q And A(播放问题) ?
+- obs 推流 rtc 播放一卡一卡？
 
+  web的rtc h264 不支持B帧，需要去掉B帧
 
+- rtsp 推流，rtc 播放不成功？
+
+  rtsp 推流需要把zlm的配置文件中的directProxy 设置为0
