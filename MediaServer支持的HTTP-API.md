@@ -1077,6 +1077,38 @@ typedef enum {
     }
     ```
 
+#### 27.1 、`/index/api/startSendRtpPassive`
+
+  - 功能：作为GB28181 Passive TCP服务器；该接口支持rtsp/rtmp等协议转ps-rtp被动推流。调用该接口，zlm会启动tcp服务器等待连接请求，连接建立后，zlm会关闭tcp服务器，然后源源不断的往客户端推流。第一次推流失败会直接返回错误，成功一次后，后续失败也将无限重试(不停地建立tcp监听，超时后再关闭)。
+  - 范例：[http://127.0.0.1/index/api/startSendRtpPassive?secret=035c73f7-bb6b-4889-a715-d9eb2d1925cc&vhost=`__defaultVhost__`&app=live&stream=test&ssrc=1](http://127.0.0.1/index/api/startSendRtpPassive?secret=035c73f7-bb6b-4889-a715-d9eb2d1925cc&vhost=__defaultVhost__&app=live&stream=test&ssrc=1)
+
+  - 参数：
+
+    |  参数  | 是否必选 |                             释意                             |
+    | :----: | :------: | :----------------------------------------------------------: |
+    | secret |    Y     | api操作密钥(配置文件配置)，如果操作ip是127.0.0.1，则不需要此参数 |
+    | vhost |    Y     | 虚拟主机，例如__defaultVhost__ |
+    | app |    Y     | 应用名，例如 live |
+    | stream |    Y     | 流id，例如 test |
+    | ssrc |    Y     | 推流的rtp的ssrc,指定不同的ssrc可以同时推流到多个服务器 |
+    | src_port |    N     | 使用的本机端口，为0或不传时默认为随机端口 |
+    | pt |    N     | 发送时，rtp的pt（uint8_t）,不传时默认为96 |
+    | use_ps |    N     | 发送时，rtp的负载类型。为1时，负载为ps；为0时，为es；不传时默认为1 |
+    | only_audio |    N     | 当use_ps 为0时，有效。为1时，发送音频；为0时，发送视频；不传时默认为0 |
+
+    
+
+
+  - 响应：
+
+    ```json
+    {
+       "code": 0, #成功
+       "local_port": 57152 #使用的本地端口号 
+    }
+    ```
+
+
 ### 28、`/index/api/stopSendRtp`
 
   - 功能：停止GB28181 ps-rtp推流
