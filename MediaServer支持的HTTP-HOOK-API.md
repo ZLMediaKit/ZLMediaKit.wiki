@@ -363,6 +363,7 @@ on_server_keepalive=https://127.0.0.1/index/hook/on_server_keepalive
   | `mp4_save_path`  | `string` | mp4录制文件保存根目录，置空使用默认 |    N     |
   | `mp4_max_second` |  `int`   |       mp4录制切片大小，单位秒       |    N     |
   | `hls_save_path`  | `string` | hls文件保存保存根目录，置空使用默认 |    N     |
+  | `continue_push_ms`  | `uint32` | 断连续推延时，单位毫秒，置空使用配置文件默认值 |    N     |
   
   
 
