@@ -646,7 +646,7 @@ typedef enum {
 
   - 功能：通过fork FFmpeg进程的方式拉流代理，支持任意协议
 
-  - 范例：[http://127.0.0.1/index/api/addFFmpegSource?src_url=http://live.hkstv.hk.lxdns.com/live/hks2/playlist.m3u8&dst_url=rtmp://127.0.0.1/live/hks2&timeout_ms=10000](http://127.0.0.1/index/api/addFFmpegSource?src_url=http://live.hkstv.hk.lxdns.com/live/hks2/playlist.m3u8&dst_url=rtmp://127.0.0.1/live/hks2&timeout_ms=10000)
+  - 范例：[http://127.0.0.1/index/api/addFFmpegSource?src_url=http://live.hkstv.hk.lxdns.com/live/hks2/playlist.m3u8&dst_url=rtmp://127.0.0.1/live/hks2&timeout_ms=10000&ffmpeg_cmd_key=ffmpeg.cmd](http://127.0.0.1/index/api/addFFmpegSource?src_url=http://live.hkstv.hk.lxdns.com/live/hks2/playlist.m3u8&dst_url=rtmp://127.0.0.1/live/hks2&timeout_ms=10000&ffmpeg_cmd_key=ffmpeg.cmd)
 
   - 参数：
 
@@ -658,7 +658,7 @@ typedef enum {
     | timeout_ms |    Y     |                    FFmpeg推流成功超时时间                    |
     | enable_hls |    Y     | 是否开启hls录制 |
     | enable_mp4 |    Y     |                    是否开启mp4录制                   |
-    | ffmpeg_cmd_key |    N     |                    FFmpeg命令参数模板，置空则采用配置项:ffmpeg.cmd                  |
+    | ffmpeg_cmd_key |  N   |   配置文件中FFmpeg命令参数模板key(非内容)，置空则采用默认模板:`ffmpeg.cmd`                  |
 
   - 响应：
 
