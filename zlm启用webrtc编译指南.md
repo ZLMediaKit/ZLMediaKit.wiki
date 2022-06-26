@@ -118,4 +118,5 @@ rembBitRate=1000000
   rtsp 推流需要把zlm的配置文件中的directProxy 设置为0
 
 - webrtc 视频或者音频播放不出来？
+
  web客户端的rtc 支持h264,opus/48000/2,pcma/8000,pcmu/8000等编码格式，检查一下编码格式是否正确，一般都是音频不支持，需要使用transcode 分支来转码（视频不会转码）
