@@ -588,6 +588,7 @@ typedef enum {
   |       app        | `string` |                  添加的流的应用名，例如live                  |    Y     |
   |      stream      | `string` |                   添加的流的id名，例如test                   |    Y     |
   |       url        | `string` |    拉流地址，例如rtmp://live.hkstv.hk.lxdns.com/live/hks2    |    Y     |
+  |  retry_count     | `int`    |         拉流重试次数，默认为-1无限重试                        |    N     |
   |     rtp_type     |  `int`   |        rtsp拉流时，拉流方式，0：tcp，1：udp，2：组播         |    N     |
   |   timeout_sec    |  `int`   |               拉流超时时间，单位秒，float类型                |    N     |
   |   `enable_hls`   |  `0/1`   |                      是否转换成hls协议                       |    N     |
@@ -820,6 +821,7 @@ typedef enum {
     |  app   |    Y     |                          流的应用名                          |
     | stream |    Y     |                            流的ID                            |
     | period |    Y     | 流的录像日期，格式为2020-02-01,如果不是完整的日期，那么是搜索录像文件夹列表，否则搜索对应日期下的mp4文件列表 |
+    | customized_path|    N     | 自定义搜索路径，与startRecord方法中的customized_path一样，默认为配置文件的路径 |
 
 
   - 响应：
