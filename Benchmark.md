@@ -17,7 +17,7 @@ ZLMeidaKit自带测试服务器test_server,支持RTSP/RTMP/HLS服务器；多线
 
 # 测试结果
 
-说明:在cmake构建时，输入`cmake .. -DCMKAE_BUILD_TYPE=Release`以编译优化版本。
+说明:在cmake构建时，输入`cmake .. -DCMAKE_BUILD_TYPE=Release`以编译优化版本。
 
 | 播放器个数(rtmp) | CPU(最大400%) | 内存(VIRT/RES) | 带宽(平均) | 丢包 |
 | --- | --- | --- | --- | --- |
