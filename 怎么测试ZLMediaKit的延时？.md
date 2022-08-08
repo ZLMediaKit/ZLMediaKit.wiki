@@ -49,9 +49,9 @@
 用vlc等通用播放器测试延时是很不专业的，这些播放器延时最少是秒级别的，为了播放流畅度和音视频同步，这些播放器是不可能给你真实的延时数据。
 
 在此，我强烈推荐大家自己写个无缓存的播放器测试延时，但是这显然超过了大部人的能力，所以ZLMediaKit提供了一个简单的播放器测试延时：
-[test_player](https://github.com/xiongziliang/ZLMediaKit/blob/master/tests/test_player.cpp)
+[test_player](https://github.com/ZLMediaKit/ZLMediaKit/blob/master/player/test_player.cpp)
 
-什么？ 你告诉我你不会编译ZLMediaKit？ 那好，退而求其次，我推荐你用ffplay测试：
+什么？ 你告诉我你不会编译ZLMediaKit？ 那好，退而求其次，我推荐你使用webrtc播放来测试zlm延时；也可以用ffplay测试：
 
 ```bash
 ffplay -i rtmp://xxxxxxx -fflags nobuffer
