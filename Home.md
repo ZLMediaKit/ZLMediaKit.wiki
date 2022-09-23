@@ -19,6 +19,7 @@
  - [推流鉴权](https://github.com/xiongziliang/ZLMediaKit/wiki/ZLMediaKit%E5%AE%9E%E7%8E%B0%E6%8E%A8%E6%B5%81%E9%89%B4%E6%9D%83)
  - [怎样创建直播流](https://github.com/xiongziliang/ZLMediaKit/wiki/How-to-create-a-live-steam)
  - [webrtc编译与使用](https://github.com/ZLMediaKit/ZLMediaKit/wiki/zlm%E5%90%AF%E7%94%A8webrtc%E7%BC%96%E8%AF%91%E6%8C%87%E5%8D%97)
+ - [怎么开启https相关功能](https://github.com/ZLMediaKit/ZLMediaKit/wiki/%E6%80%8E%E4%B9%88%E5%BC%80%E5%90%AFhttps%E7%9B%B8%E5%85%B3%E5%8A%9F%E8%83%BD)
 ### 相关文档
  - [**zlmediakit独家特性**](https://github.com/ZLMediaKit/ZLMediaKit/wiki/ZLMediakit%E7%8B%AC%E5%AE%B6%E7%89%B9%E6%80%A7%E4%BB%8B%E7%BB%8D)
  - [zlmediakit的hls高性能之旅](https://github.com/ZLMediaKit/ZLMediaKit/wiki/zlmediakit%E7%9A%84hls%E9%AB%98%E6%80%A7%E8%83%BD%E4%B9%8B%E6%97%85)
