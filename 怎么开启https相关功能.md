@@ -90,6 +90,14 @@ sudo vi /etc/hosts
 ![图片](https://user-images.githubusercontent.com/11495632/191886289-9c157ea0-2d61-4502-bda6-950832f73a75.png)
 
 
+## 六、部署线上环境
+
+- 以上5步都走完了，验证通过，那么我们接下来可以部署线上环境；部署线上环境只需要把证书绑定的域名解析到您云主机的真实公网ip即可：
+
+![图片](https://user-images.githubusercontent.com/11495632/191887091-13b52373-12bc-4c54-8344-19e3c85d2337.png)
+
+![图片](https://user-images.githubusercontent.com/11495632/191887411-864e2fd7-9b9a-44e6-9f69-026aac313323.png)
+
 
 
 
