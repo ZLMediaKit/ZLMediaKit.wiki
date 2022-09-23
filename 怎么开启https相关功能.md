@@ -69,7 +69,9 @@ cp ~/Downloads/8516590_test.zlmediakit.com_nginx/default.pem ./
 
 
 
+## 五、测试
 
+- 如果你的开发机的ip并不是证书绑定域名映射的ip
 
 
 
