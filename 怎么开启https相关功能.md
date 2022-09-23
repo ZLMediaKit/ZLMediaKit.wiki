@@ -71,7 +71,25 @@ cp ~/Downloads/8516590_test.zlmediakit.com_nginx/default.pem ./
 
 ## 五、测试
 
-- 如果你的开发机的ip并不是证书绑定域名映射的ip
+- 如果你的开发机的ip并不是证书绑定域名映射映射的ip，那么可以通过修改host文件来实现测试, 以linux/mac为例：
+
+```bash
+#打开host文件
+sudo vi /etc/hosts
+#新增内容(本机ip+空格+你的域名)
+127.0.0.1  test.zlmediakit.com
+#修改后保存退出vi
+```
+
+- **打开浏览器输入https地址测试：**
+
+![图片](https://user-images.githubusercontent.com/11495632/191885959-5a20f3f7-0b39-4a06-bfaa-35b7a00427b4.png)
+
+- **查看证书：**
+
+![图片](https://user-images.githubusercontent.com/11495632/191886289-9c157ea0-2d61-4502-bda6-950832f73a75.png)
+
+
 
 
 
