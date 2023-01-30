@@ -409,7 +409,7 @@ on_rtp_server_timeout=https://127.0.0.1/index/hook/on_rtp_server_timeout
      "folder" : "/root/zlmediakit/httpRoot/__defaultVhost__/record/live/obs/",
      "start_time" : 1568965982,
      "stream" : "obs",
-     "time_len" : 11,
+     "time_len" : 11.0,
      "url" : "record/live/obs/2019-09-20/15-53-02.mp4",
      "vhost" : "__defaultVhost__"
   }
@@ -426,7 +426,7 @@ on_rtp_server_timeout=https://127.0.0.1/index/hook/on_rtp_server_timeout
   |   `folder`   | `string` |       文件所在目录路径        |
   | `start_time` | `int` |        开始录制时间戳         |
   |   `stream`   | `string` |          录制的流ID           |
-  |  `time_len`  |  `int`   |       录制时长，单位秒        |
+  |  `time_len`  |  `float`   |       录制时长，单位秒        |
   |    `url`     | `string` | http/rtsp/rtmp点播相对url路径 |
   |   `vhost`    | `string` |          流虚拟主机           |
   | `mediaServerId` | `string` |  服务器id,通过配置文件设置   |
