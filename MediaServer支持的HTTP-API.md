@@ -398,6 +398,7 @@ typedef enum {
                "codec_id_name" : "CodecAAC", # 编码类型名称 
                "codec_type" : 1, # Video = 0, Audio = 1
                "ready" : true, # 轨道是否准备就绪
+               "frames" : 1119, #累计接收帧数
                "sample_bit" : 16, # 音频采样位数
                "sample_rate" : 8000 # 音频采样率
             },
@@ -406,6 +407,10 @@ typedef enum {
                "codec_id_name" : "CodecH264", # 编码类型名称  
                "codec_type" : 0, # Video = 0, Audio = 1
                "fps" : 59,  # 视频fps
+               "frames" : 1119, #累计接收帧数，不包含sei/aud/sps/pps等不能解码的帧
+               "gop_interval_ms" : 1993, #gop间隔时间，单位毫秒
+               "gop_size" : 60, #gop大小，单位帧数
+               "key_frames" : 21, #累计接收关键帧数
                "height" : 720, # 视频高
                "ready" : true,  # 轨道是否准备就绪
                "width" : 1280 # 视频宽
