@@ -132,7 +132,7 @@ Content-Length: 1923
 Content-Type: application/json
 Date: Wed, Mar 29 2023 12:43:08 GMT
 Keep-Alive: timeout=30, max=100
-Server: ZLMediaKit(git hash:500d2c6a/2023-03-14T17:33:46+08:00,branch:7.0-baidu-xvison-webrtc,build time:2023-03-15T15:03:55)
+Server: ZLMediaKit(git hash:500d2c6a/2023-03-14T17:33:46+08:00,branch:master,build time:2023-03-15T15:03:55)
 
 {
    "code" : 0,
