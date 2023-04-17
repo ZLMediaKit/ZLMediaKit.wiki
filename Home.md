@@ -35,6 +35,10 @@
 ### 代码解读
  - [onceToken对象](https://github.com/xiongziliang/ZLMediaKit/wiki/%E4%BB%A3%E7%A0%81%E7%AF%87%E4%B9%8BonceToken)
 
-### 关注微信公众号获取更多技术文章
+### 其他资源
+ - [加入知识星球获取专业技术支持](https://github.com/ZLMediaKit/ZLMediaKit/issues/2364)
+
+
+### 关注微信公众号
 <img src=https://user-images.githubusercontent.com/11495632/232451702-4c50bc72-84d8-4c94-af2b-57290088ba7a.png width=15% />
 
