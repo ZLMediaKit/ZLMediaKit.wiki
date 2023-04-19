@@ -41,7 +41,8 @@ MediaServer是ZLMediaKit的主进程，目前支持以下http api接口，这些
       "/index/api/stopSendRtp",
       "/index/api/getStatistic",
       "/index/api/addStreamPusherProxy",
-      "/index/api/delStreamPusherProxy"
+      "/index/api/delStreamPusherProxy",
+      "/index/api/version"
 ```
 
 其中POST方式，参数既可以使用urlencoded方式也可以使用json方式。
@@ -140,6 +141,7 @@ typedef enum {
             "/index/api/startSendRtp",
             "/index/api/stopRecord",
             "/index/api/stopSendRtp",
+            "/index/api/version",
             "/index/api/webrtc",
             "/index/hook/on_flow_report",
             "/index/hook/on_http_access",
@@ -1231,5 +1233,28 @@ typedef enum {
        }
     }
     ```
+### 32、`/index/api/version(获取版本信息)`
 
+  - 功能：获取版本信息，如分支，commit id, 编译时间
+
+  - 范例：[http://127.0.0.1/index/api/version](http://127.0.0.1/index/api/version)
+
+  - 参数：
+
+    |  参数  | 是否必选 |                             释意                             |
+    | :----: | :------: | :----------------------------------------------------------: |
+    | secret |    Y     | api操作密钥(配置文件配置)，如果操作ip是127.0.0.1，则不需要此参数 |
+
+  - 响应：
+
+    ```json
+    {
+      "code": 0,
+      "data": {
+          "branchName": "master",
+          "buildTime": "2023-04-19T10:34:34",
+          "commitHash": "f143898"
+       }
+    }
+    ```
 > qq群号: 690854210
