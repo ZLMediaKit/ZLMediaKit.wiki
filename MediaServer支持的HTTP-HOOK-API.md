@@ -1120,6 +1120,3 @@ on_rtp_server_timeout=https://127.0.0.1/index/hook/on_rtp_server_timeout
   | `stream_id` |     `string`     |         openRtpServer 输入的参数          |
   | `tcp_mode` |     `int`     |          openRtpServer 输入的参数        |
   | `mediaServerId` | `string` |  服务器id,通过配置文件设置   |
-    ```
-
-    
