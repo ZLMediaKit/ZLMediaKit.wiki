@@ -482,14 +482,6 @@ ZLMediaKit在针对该应用场景时，做了特别的优化；实现原理如�
 
 由于ZLMediaKit支持多线程，可以充分利用多核CPU的性能，在多核服务器上，CPU已经不再是性能瓶颈，为了减少直播延时，目前合并写特性是默认关闭的，可以通过配置文件开启。
 
-# 项目地址
-
-目前ZLMediaKit已经开源，地址为：[ZLMediaKit](https://github.com/xiongziliang/ZLMediaKit)
-
-# QQ交流群
-
-690854210
-
 
 
 
