@@ -117,5 +117,3 @@ zlmeiakit工程自带webrtc测试播放/推流器，用户启动zlmediakit后，
 ZLMediaKit会识别url中问号后面的字符串为url参数，其格式跟http一致，其中参数`vhost`是ZLMediaKit内置支持的参数，支持指定vhost。
 url参数主要用于播放、推流鉴权，在触发hook api时，会把这些参数提交给第三方业务服务器
 
-
-> qq群号: 690854210
