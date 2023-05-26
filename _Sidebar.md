@@ -37,3 +37,4 @@
 
 ### Use tutorial
 - [Quick Start](https://github.com/ZLMediaKit/ZLMediaKit/wiki/Quick-Start)
+- [Code Dependency and Copyright Notice](https://github.com/ZLMediaKit/ZLMediaKit/wiki/Code-Dependency-and-Copyright-Notice)
