@@ -34,3 +34,6 @@
 
 ### 代码解读
  - [onceToken对象](https://github.com/xiongziliang/ZLMediaKit/wiki/%E4%BB%A3%E7%A0%81%E7%AF%87%E4%B9%8BonceToken)
+
+### Use tutorial
+- [Quick Start](https://github.com/ZLMediaKit/ZLMediaKit/wiki/Quick-Start)
