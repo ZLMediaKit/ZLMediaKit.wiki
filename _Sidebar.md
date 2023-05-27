@@ -39,3 +39,4 @@
 - [Quick Start](https://github.com/ZLMediaKit/ZLMediaKit/wiki/Quick-Start)
 - [Dependency and Copyright](https://github.com/ZLMediaKit/ZLMediaKit/wiki/Dependency-and-Copyright)
 - [Starting and Stopping the Server](https://github.com/ZLMediaKit/ZLMediaKit/wiki/Starting-and-Stopping-the-Server)
+- [Playing URL Rules](https://github.com/ZLMediaKit/ZLMediaKit/wiki/Playing-URL-Rules)
