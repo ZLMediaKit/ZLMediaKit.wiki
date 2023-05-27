@@ -37,4 +37,5 @@
 
 ### Use tutorial
 - [Quick Start](https://github.com/ZLMediaKit/ZLMediaKit/wiki/Quick-Start)
-- [Code Dependency and Copyright Notice](https://github.com/ZLMediaKit/ZLMediaKit/wiki/Code-Dependency-and-Copyright-Notice)
+- [Dependency and Copyright](https://github.com/ZLMediaKit/ZLMediaKit/wiki/Dependency-and-Copyright)
+- [Starting and Stopping the Server](https://github.com/ZLMediaKit/ZLMediaKit/wiki/Starting-and-Stopping-the-Server)
