@@ -363,28 +363,32 @@ on_rtp_server_timeout=https://127.0.0.1/index/hook/on_rtp_server_timeout
   
 - 回复参数详解：
 
-     |      参数名      | 参数类型 |              参数解释               | 必须参数 |
-  | :--------------: | :------: | :---------------------------------: | :------: |
-  |      `code`      |  `int`   |       错误代码，0代表允许推流       |    Y     |
-  |      `msg`       | `string` |       不允许推流时的错误提示        |    Y     |
-  |   `enable_hls`   |  `bool`  |          是否转换成hls-mpegts协议          |    N     |
-  |   `enable_hls_fmp4` |  `bool`  |          是否转换成hls-fmp4协议          |    N     |
-  |   `enable_mp4`   |  `bool`  |           是否允许mp4录制           |    N     |
-  |  `enable_rtsp`   |  `bool`  |           是否转rtsp协议            |    N     |
-  |  `enable_rtmp`   |  `bool`  |         是否转rtmp/flv协议          |    N     |
-  |   `enable_ts`    |  `bool`  |       是否转http-ts/ws-ts协议       |    N     |
-  |  `enable_fmp4`   |  `bool`  |     是否转http-fmp4/ws-fmp4协议     |    N     |
-  |  `enable_audio`  |  `bool`  |        转协议时是否开启音频         |    N     |
-  | `add_mute_audio` |  `bool`  | 转协议时，无音频是否添加静音aac音频 |    N     |
-  | `mp4_save_path`  | `string` | mp4录制文件保存根目录，置空使用默认 |    N     |
-  | `mp4_max_second` |  `int`   |       mp4录制切片大小，单位秒       |    N     |
-  | `hls_save_path`  | `string` | hls文件保存保存根目录，置空使用默认 |    N     |
-  | `continue_push_ms`  | `uint32` | 断连续推延时，单位毫秒，置空使用配置文件默认值 |    N     |
-  | `mp4_as_player`  | `bool` | MP4录制是否当作观看者参与播放人数计数 |    N     |
-  | `modify_stamp`  | `int` | 该流是否开启时间戳覆盖(0:绝对时间戳/1:系统时间戳/2:相对时间戳) |    N     |
-  | `auto_close`  | `bool` | 无人观看是否自动关闭流(不触发无人观看hook) |    N     | 
-  | `stream_replace`  | `string` | 是否修改流id, 通过此参数可以自定义流id(譬如替换ssrc) |    N     | 
-  
+    |       参数名       | 参数类型 |                           参数解释                           | 必须参数 |
+    | :----------------: | :------: | :----------------------------------------------------------: | :------: |
+    |       `code`       |  `int`   |                   错误代码，0代表允许推流                    |    Y     |
+    |       `msg`        | `string` |                    不允许推流时的错误提示                    |    Y     |
+    |    `enable_hls`    |  `bool`  |                   是否转换成hls-mpegts协议                   |    N     |
+    | `enable_hls_fmp4`  |  `bool`  |                    是否转换成hls-fmp4协议                    |    N     |
+    |    `enable_mp4`    |  `bool`  |                       是否允许mp4录制                        |    N     |
+    |   `enable_rtsp`    |  `bool`  |                        是否转rtsp协议                        |    N     |
+    |   `enable_rtmp`    |  `bool`  |                      是否转rtmp/flv协议                      |    N     |
+    |    `enable_ts`     |  `bool`  |                   是否转http-ts/ws-ts协议                    |    N     |
+    |   `enable_fmp4`    |  `bool`  |                 是否转http-fmp4/ws-fmp4协议                  |    N     |
+    |    `hls_demand`    |  `bool`  |                   该协议是否有人观看才生成                   |    N     |
+    |   `rtsp_demand`    |  `bool`  |                   该协议是否有人观看才生成                   |    N     |
+    |   `rtmp_demand`    |  `bool`  |                   该协议是否有人观看才生成                   |    N     |
+    |    `ts_demand`     |  `bool`  |                   该协议是否有人观看才生成                   |    N     |
+    |   `fmp4_demand`    |  `bool`  |                   该协议是否有人观看才生成                   |    N     |
+    |   `enable_audio`   |  `bool`  |                     转协议时是否开启音频                     |    N     |
+    |  `add_mute_audio`  |  `bool`  |             转协议时，无音频是否添加静音aac音频              |    N     |
+    |  `mp4_save_path`   | `string` |             mp4录制文件保存根目录，置空使用默认              |    N     |
+    |  `mp4_max_second`  |  `int`   |                   mp4录制切片大小，单位秒                    |    N     |
+    |  `mp4_as_player`   |  `bool`  |            MP4录制是否当作观看者参与播放人数计数             |    N     |
+    |  `hls_save_path`   | `string` |             hls文件保存保存根目录，置空使用默认              |    N     |
+    |   `modify_stamp`   |  `int`   | 该流是否开启时间戳覆盖(0:绝对时间戳/1:系统时间戳/2:相对时间戳) |    N     |
+    | `continue_push_ms` | `uint32` |        断连续推延时，单位毫秒，置空使用配置文件默认值        |    N     |
+    |    `auto_close`    |  `bool`  |          无人观看是否自动关闭流(不触发无人观看hook)          |    N     |
+    |  `stream_replace`  | `string` |     是否修改流id, 通过此参数可以自定义流id(譬如替换ssrc)     |    N     |
 
 ### 8、on_record_mp4:
 
