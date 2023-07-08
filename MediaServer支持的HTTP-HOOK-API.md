@@ -353,7 +353,9 @@ on_rtp_server_timeout=https://127.0.0.1/index/hook/on_rtp_server_timeout
    "modify_stamp" : false,
    "mp4_as_player" : false,
    "mp4_max_second" : 3600,
-   "mp4_save_path" : "/mp4_save_path/"
+   "mp4_save_path" : "/mp4_save_path/",
+   "auto_close" : false,
+   "stream_replace" : ""
   }
   
   ```
@@ -377,8 +379,9 @@ on_rtp_server_timeout=https://127.0.0.1/index/hook/on_rtp_server_timeout
   | `hls_save_path`  | `string` | hls文件保存保存根目录，置空使用默认 |    N     |
   | `continue_push_ms`  | `uint32` | 断连续推延时，单位毫秒，置空使用配置文件默认值 |    N     |
   | `mp4_as_player`  | `bool` | MP4录制是否当作观看者参与播放人数计数 |    N     |
-  | `modify_stamp`  | `bool` | 该流是否开启时间戳覆盖 |    N     |
-  
+  | `modify_stamp`  | `int` | 该流是否开启时间戳覆盖(0:绝对时间戳/1:系统时间戳/2:相对时间戳) |    N     |
+  | `auto_close`  | `bool` | 无人观看是否自动关闭流(不触发无人观看hook) |    N     | 
+  | `stream_replace`  | `string` | 是否修改流id, 通过此参数可以自定义流id(譬如替换ssrc) |    N     | 
   
 
 ### 8、on_record_mp4:
