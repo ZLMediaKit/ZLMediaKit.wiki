@@ -1,6 +1,7 @@
 # 简介
 vcpkg是一个跨平台的sdk包管理工具，类似于linux下的yum/apt，macOS下的homebrew；它同时支持linux/macOS/windows等多个平台，是c/c++开发者解决依赖的利器。
 目前zlmediakit已经于2023-08-08完成vcpkg平台的上线，用户可以通过vcpkg便捷安装zlmediakit c sdk以及MediaServer可执行程序，解决各种编译依赖相关的苦恼。
+zlmediakit上架vcpkg得到了[@JackBoosY](https://github.com/JackBoosY)大量的支持，在此表示由衷的感谢！
 
 
 # 安装指导
