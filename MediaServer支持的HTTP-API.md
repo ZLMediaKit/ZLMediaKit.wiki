@@ -1390,5 +1390,5 @@ typedef enum {
 
 - 拼接示意图(4行4列)，对应上面的示例json，如果span参数为空数组时，则为均分的宫格屏
 
-![1c8547dc-0fcb-4f33-84b1-d180dfb977d7](file:///C:/Users/Administrator/Pictures/Typedown/1c8547dc-0fcb-4f33-84b1-d180dfb977d7.png)
+![image](https://github.com/ZLMediaKit/ZLMediaKit/assets/11495632/a8dea3ac-2445-4e17-8e1b-d92ef31e8f35)
 
