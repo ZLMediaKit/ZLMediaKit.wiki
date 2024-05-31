@@ -4,6 +4,7 @@ MediaServer可以把内部的一些事件通过http post 第三方http服务器�
 ```ini
 [hook]
 enable=1
+# 新版本已删除admin_params
 admin_params=secret=035c73f7-bb6b-4889-a715-d9eb2d1925cc
 timeoutSec=10
 
@@ -23,7 +24,8 @@ on_server_keepalive=https://127.0.0.1/index/hook/on_server_keepalive
 on_rtp_server_timeout=https://127.0.0.1/index/hook/on_rtp_server_timeout
 ```
 
-如果是鉴权事件，且访问IP是`127.0.0.1`或者鉴权url参数与`admin_params`一致，那么会直接鉴权成功(不会触发鉴权web hook)。
+~~如果是鉴权事件，且访问IP是`127.0.0.1`或者鉴权url参数与`admin_params`一致，那么会直接鉴权成功(不会触发鉴权web hook)。~~
+> 新版本已删除上条机制
 
 大家也可以参考此[issue](https://github.com/zlmediakit/ZLMediaKit/issues/71) 
 
@@ -44,7 +46,8 @@ on_rtp_server_timeout=https://127.0.0.1/index/hook/on_rtp_server_timeout
 
 - 解释:
 
-   超级管理员的url参数，如果访问者url参数与此一致，那么rtsp/rtmp/hls/http-flv/ws-flv播放或推流将无需鉴权。该选项用于开发者调试用。
+   ~~超级管理员的url参数，如果访问者url参数与此一致，那么rtsp/rtmp/hls/http-flv/ws-flv播放或推流将无需鉴权。该选项用于开发者调试用。~~
+   > 新版本已删除上条机制
 
 ### 4、on_flow_report：
 
