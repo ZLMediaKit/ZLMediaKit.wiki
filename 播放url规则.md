@@ -106,6 +106,18 @@ ZLMediaKit的点播一般通过mp4文件来实现，推荐大家使用http mp4�
     - `ws://somedomain.com/record/0.mp4.live.mp4`
 - 如果开启了虚拟主机，那么点播文件需要放置在 `www/somedomain.com/record/0.mp4`。
 
+- 2024-10-12之后的版本新增支持文件夹点播功能，zlm会加载文件夹下所有文件并按照字典排序法依次单播，使用体验跟单个mp4文件点播完全一致，支持全局seek。
+- 假如视频录像在`record/live/test/2024-10-12/` 文件下，那么点播url分别为：
+    - `rtsp://somedomain.com/record/live/test/2024-10-12/`
+    - `rtmp://somedomain.com/record/live/test/2024-10-12/`
+    - `http://somedomain.com/record/live/test/2024-10-12.live.flv`
+    - `ws://somedomain.com/record/live/test/2024-10-12.live.flv`
+    - `http://somedomain.com/record/live/test/2024-10-12.live.ts`
+    - `ws://somedomain.com/record/live/test/2024-10-12.live.ts`
+    - `http://somedomain.com/record/live/test/2024-10-12.live.mp4`
+    - `ws://somedomain.com/record/live/test/2024-10-12.live.mp4`
+  
+
 ## 5、webrtc推流/播放
 `webrtc`播放跟上述方式不太一样，webrtc协议本身不定义信令交互协议，用户自己去实现`sdp+icecandidate`交换逻辑，所以`webrtc`并没有一个标准的播放器，需要自己使用js或native sdk去实现播放。
 
