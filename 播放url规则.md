@@ -106,7 +106,7 @@ ZLMediaKit的点播一般通过mp4文件来实现，推荐大家使用http mp4�
     - `ws://somedomain.com/record/0.mp4.live.mp4`
 - 如果开启了虚拟主机，那么点播文件需要放置在 `www/somedomain.com/record/0.mp4`。
 
-- 2024-10-12之后的版本新增支持文件夹点播功能，zlm会加载文件夹下所有文件并按照字典排序法依次单播，使用体验跟单个mp4文件点播完全一致，支持全局seek。
+- 2024-10-12之后的版本新增支持文件夹点播功能，zlm会加载文件夹下所有文件并按照字典排序法依次点播，使用体验跟单个mp4文件点播完全一致，支持全局seek。
 - 假如视频录像在`record/live/test/2024-10-12/` 文件下，那么点播url分别为：
     - `rtsp://somedomain.com/record/live/test/2024-10-12/`
     - `rtmp://somedomain.com/record/live/test/2024-10-12/`
