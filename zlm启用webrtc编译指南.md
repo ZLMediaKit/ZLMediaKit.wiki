@@ -15,6 +15,7 @@ cmake version 3.20.5
     $ wget https://www.openssl.org/source/openssl-1.1.1k.tar.gz
     $ tar -xvzf openssl-1.1.1k.tar.gz
     $ yum install -y zlib zlib-devel perl-CPAN
+    $ cd openssl-1.1.1k
     $ ./config shared --openssldir=/usr/local/openssl --prefix=/usr/local/openssl
     $ make && make install
     $ echo "/usr/local/lib64/" >> /etc/ld.so.conf
