@@ -62,7 +62,7 @@ cd ~/git/ZLMediaKit/release/darwin/Debug/
 cp ~/Downloads/8516590_test.zlmediakit.com_nginx/default.pem ./
 
 #启动进程
-./MediaServer -s default.com
+./MediaServer -s default.pem
 ```
 
 ![图片](https://user-images.githubusercontent.com/11495632/191885188-62cb4e02-3dbb-4142-a852-22a359a63680.png)
