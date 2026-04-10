@@ -13,6 +13,7 @@
  - [RESTful 接口](https://github.com/zlmediakit/ZLMediaKit/wiki/MediaServer%E6%94%AF%E6%8C%81%E7%9A%84HTTP-API)
  - [RESTful 接口 postman自动生成](https://github.com/ZLMediaKit/ZLMediaKit/wiki/postman-%E8%87%AA%E5%8A%A8%E7%94%9F%E6%88%90%E7%9A%84restful-api%E6%8E%A5%E5%8F%A3)
  - [Web Hook 接口](https://github.com/zlmediakit/ZLMediaKit/wiki/MediaServer%E6%94%AF%E6%8C%81%E7%9A%84HTTP-HOOK-API)
+ - [Python混合编程](https://github.com/ZLMediaKit/ZLMediaKit/wiki/ZLMediaKit-Python%E6%B7%B7%E5%90%88%E7%BC%96%E7%A8%8B%E6%A8%A1%E5%BC%8F)
  - [配置文件详解](https://github.com/zlmediakit/ZLMediaKit/wiki/%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E8%AF%A6%E8%A7%A3)
  - [播放URL规则](https://github.com/zlmediakit/ZLMediaKit/wiki/%E6%92%AD%E6%94%BEurl%E8%A7%84%E5%88%99)
  - [按需拉流](https://github.com/xiongziliang/ZLMediaKit/wiki/ZLMediaKit%E5%AE%9E%E7%8E%B0%E6%8C%89%E9%9C%80%E6%8B%89%E6%B5%81)
